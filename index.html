@@ -326,7 +326,7 @@ ul{ margin:0; padding:0; list-style:none; }
 .cert-no{ font-size:11.5px; line-height:1.5; color:var(--ink-3); letter-spacing:.02em; }
 .cert-stamp{
   --stamp:#D2504A;
-  position:absolute; right:12px; bottom:22px; width:82px; height:82px; border-radius:50%;
+  position:absolute; right:10px; bottom:12px; width:80px; height:80px; border-radius:50%;
   border:3.5px solid var(--stamp); color:var(--stamp); display:grid; place-items:center;
   font-family:var(--ff); font-size:23px; letter-spacing:.02em; transform:rotate(-12deg);
   background:rgba(255,255,255,.5);
@@ -475,7 +475,7 @@ ul{ margin:0; padding:0; list-style:none; }
       <div class="cert-inner">
         <div class="cert-kicker">DOG OWNER LICENSE</div>
         <h2 class="cert-title">반려견 양육 면허증</h2>
-        <div class="cert-sub">반려견 면허시험 · 실전 모의고사</div>
+        <div class="cert-sub">반려견 면허시험 · 실전 모의고사 · 70점 이상 합격</div>
         <div class="cert-dog" data-dog="cert" aria-hidden="true"></div>
         <div class="cert-name-label">성명</div>
         <div class="cert-name" id="cert-name">예비 멍집사</div>
@@ -484,7 +484,6 @@ ul{ margin:0; padding:0; list-style:none; }
         <div class="cert-facts">
           <div class="cert-fact"><span>점수</span><b id="cert-score">90 / 100점</b></div>
           <div class="cert-fact"><span>정답</span><b id="cert-correct">9 / 10문항</b></div>
-          <div class="cert-fact"><span>합격 기준</span><b>70점 이상</b></div>
         </div>
         <div class="cert-foot">
           <div class="cert-date" id="cert-date">2026년 12월 20일</div>
@@ -1013,7 +1012,8 @@ ul{ margin:0; padding:0; list-style:none; }
   $('btn-share').addEventListener('click', function(){
     var score = state.score;
     var text = '🐶 반려견 면허시험 「개랑 같이 살 자격 돼?」에서 ' + score + '점으로 ' + (state.passed ? '합격' : '도전') + '했어요! 너는 몇 점 나올까? 🐾';
-    if(navigator.share){
+    var isTouch = (navigator.maxTouchPoints || 0) > 0;
+    if(navigator.share && isTouch){
       navigator.share({ title: '반려견 면허시험 — 개랑 같이 살 자격 돼?', text: text, url: SHARE_URL })
         .then(function(){ track('share_click', { method: 'native', score: score }); })
         .catch(function(err){
