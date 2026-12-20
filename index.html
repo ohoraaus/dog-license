@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFF6E7">
-<meta name="description" content="개랑 같이 살 자격 돼? 독일 니더작센주 반려견 면허시험과 서울시 반려인능력시험 기출을 바탕으로 만든 10문항 모의고사. 70점 이상 합격하면 반려견 양육 면허증 발급!">
+<meta name="description" id="meta-desc" content="개랑 같이 살 자격 돼? 독일 니더작센주 반려견 면허시험과 서울시 반려인능력시험 기출을 바탕으로 만든 10문항 모의고사. 70점 이상 합격하면 반려견 양육 면허증 발급!">
 <title>반려견 면허시험 — 개랑 같이 살 자격 돼?</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B6%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="dog-clay.png">
@@ -407,53 +407,124 @@ ul{ margin:0; padding:0; list-style:none; }
   .q-text{ font-size:19px; }
   .opt{ font-size:14.8px; }
 }
+/* ================= 언어 전환 ================= */
+.lang-switch{
+  display:flex; justify-content:center; align-items:center; gap:4px;
+  width:fit-content; max-width:100%; margin:0 auto 14px; padding:4px;
+  background:rgba(255,253,248,.85); border:1.5px solid var(--line);
+  border-radius:999px; box-shadow:0 4px 14px rgba(160,110,60,.1);
+}
+.lang-btn{
+  appearance:none; -webkit-appearance:none; border:1.5px solid transparent; background:transparent;
+  cursor:pointer; padding:6px 12px 5px; border-radius:999px;
+  font-family:var(--fu); font-size:13px; font-weight:700; line-height:1.25;
+  color:var(--ink-3); white-space:nowrap;
+  transition:background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.lang-btn:hover{ color:var(--accent-deep); background:#FFF6E8; }
+.lang-btn:focus-visible{ outline:3px solid rgba(233,137,94,.45); outline-offset:2px; }
+.lang-btn[aria-pressed="true"]{
+  color:var(--accent-deep); background:linear-gradient(180deg,#FFF3E2 0%, #FFE6CE 100%);
+  border-color:#F0B48E; box-shadow:0 2px 0 rgba(201,106,63,.2);
+}
+
+/* 日本語 · 繁體中文 — 시스템 CJK 폰트로 깔끔하게 */
+html[lang="ja"], html[lang="zh-Hant"]{
+  --fd:'Hiragino Sans','Yu Gothic','Noto Sans JP','Noto Sans CJK JP','PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;
+  --ff:'Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic','Noto Sans JP','Noto Sans CJK JP','PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;
+  --fu:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic','Noto Sans JP','Noto Sans CJK JP','PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;
+}
+html[lang="ja"] .hero-title, html[lang="zh-Hant"] .hero-title,
+html[lang="ja"] .result-title, html[lang="zh-Hant"] .result-title,
+html[lang="ja"] .cert-title, html[lang="zh-Hant"] .cert-title{
+  font-weight:800; letter-spacing:0;
+}
+html[lang="ja"] .q-text, html[lang="zh-Hant"] .q-text,
+html[lang="ja"] .info-row b, html[lang="zh-Hant"] .info-row b,
+html[lang="ja"] .name-label, html[lang="zh-Hant"] .name-label,
+html[lang="ja"] .btn-primary, html[lang="zh-Hant"] .btn-primary,
+html[lang="ja"] .btn-soft, html[lang="zh-Hant"] .btn-soft,
+html[lang="ja"] .shop-title, html[lang="zh-Hant"] .shop-title,
+html[lang="ja"] .shop-btn, html[lang="zh-Hant"] .shop-btn,
+html[lang="ja"] .wrong-title, html[lang="zh-Hant"] .wrong-title,
+html[lang="ja"] .cert-grade, html[lang="zh-Hant"] .cert-grade,
+html[lang="ja"] .cert-date, html[lang="zh-Hant"] .cert-date,
+html[lang="ja"] .cert-name, html[lang="zh-Hant"] .cert-name,
+html[lang="ja"] .cert-sub, html[lang="zh-Hant"] .cert-sub,
+html[lang="ja"] .hero-pill, html[lang="zh-Hant"] .hero-pill,
+html[lang="ja"] .dog-bubble, html[lang="zh-Hant"] .dog-bubble,
+html[lang="ja"] .dog-badge, html[lang="zh-Hant"] .dog-badge,
+html[lang="ja"] .q-count, html[lang="zh-Hant"] .q-count,
+html[lang="ja"] .q-count b, html[lang="zh-Hant"] .q-count b,
+html[lang="ja"] .q-tag, html[lang="zh-Hant"] .q-tag,
+html[lang="ja"] .q-num, html[lang="zh-Hant"] .q-num,
+html[lang="ja"] .opt-key, html[lang="zh-Hant"] .opt-key,
+html[lang="ja"] .explain-badge, html[lang="zh-Hant"] .explain-badge,
+html[lang="ja"] .rl-note, html[lang="zh-Hant"] .rl-note,
+html[lang="ja"] .all-right, html[lang="zh-Hant"] .all-right{ font-weight:700; }
+html[lang="en"] .hero-title{ letter-spacing:-.5px; }
+html[lang="ja"] *, html[lang="zh-Hant"] *{ word-break:normal; }
+html[lang="ja"] .hero-sub, html[lang="zh-Hant"] .hero-sub,
+html[lang="ja"] .q-text, html[lang="zh-Hant"] .q-text,
+html[lang="ja"] .cert-sentence, html[lang="zh-Hant"] .cert-sentence,
+html[lang="ja"] .wl-key, html[lang="zh-Hant"] .wl-key,
+html[lang="ja"] .wl-ans, html[lang="zh-Hant"] .wl-ans{ overflow-wrap:break-word; }
+
 </style>
 </head>
 <body>
 <div class="app" id="app">
 
+  <!-- ================= 언어 전환 ================= -->
+  <nav class="lang-switch" id="lang-switch" aria-label="언어 선택">
+    <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true" lang="ko">한국어</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+    <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hant">繁體中文</button>
+  </nav>
+
   <!-- ================= 시작 화면 ================= -->
   <section id="screen-start" class="screen start" aria-label="반려견 면허시험 시작 화면">
     <div class="hero">
-      <span class="hero-pill">🐾 반려견 면허시험 · 실전 모의고사</span>
+      <span class="hero-pill" data-i18n="heroPill">🐾 반려견 면허시험 · 실전 모의고사</span>
       <div class="hero-dog" aria-hidden="true">
-        <span class="dog-bubble">멍!</span>
+        <span class="dog-bubble" data-i18n="dogBubble">멍!</span>
         <div class="dog-ring"><img src="dog-clay.png" alt="" width="400" height="400" fetchpriority="high"></div>
-        <span class="dog-badge">70점 이상 합격</span>
+        <span class="dog-badge" data-i18n="dogBadge">70점 이상 합격</span>
       </div>
-      <h1 class="hero-title">개랑 같이<br><span class="hl">살 자격 돼?</span></h1>
-      <p class="hero-sub">독일 니더작센주 반려견 면허시험과 서울시 반려인능력시험 기출을 바탕으로 만든 10문항 모의고사 🐶</p>
+      <h1 class="hero-title" data-i18n-html="heroTitleHtml">개랑 같이<br><span class="hl">살 자격 돼?</span></h1>
+      <p class="hero-sub" data-i18n="heroSub">독일 니더작센주 반려견 면허시험과 서울시 반려인능력시험 기출을 바탕으로 만든 10문항 모의고사 🐶</p>
     </div>
 
     <div class="info-card">
       <div class="info-row">
         <span class="info-ico" aria-hidden="true">📝</span>
-        <div><b>총 10문항 · 4지선다</b><span>보기를 고르면 바로 정답과 해설이 떠요</span></div>
+        <div><b data-i18n="info1Title">총 10문항 · 4지선다</b><span data-i18n="info1Sub">보기를 고르면 바로 정답과 해설이 떠요</span></div>
       </div>
       <div class="info-row">
         <span class="info-ico" aria-hidden="true">🎯</span>
-        <div><b>70점 이상 합격</b><span>독일 니더작센주 Hundeführerschein 실제 합격 기준</span></div>
+        <div><b data-i18n="info2Title">70점 이상 합격</b><span data-i18n="info2Sub">독일 니더작센주 Hundeführerschein 실제 합격 기준</span></div>
       </div>
       <div class="info-row">
         <span class="info-ico" aria-hidden="true">🪪</span>
-        <div><b>반려견 양육 면허증 발급</b><span>결과를 이미지로 저장해 친구에게 공유할 수 있어요</span></div>
+        <div><b data-i18n="info3Title">반려견 양육 면허증 발급</b><span data-i18n="info3Sub">결과를 이미지로 저장해 친구에게 공유할 수 있어요</span></div>
       </div>
     </div>
 
     <div class="name-card">
-      <label class="name-label" for="input-name">응시자 이름</label>
+      <label class="name-label" for="input-name" data-i18n="nameLabel">응시자 이름</label>
       <input id="input-name" class="name-input" type="text" maxlength="14" placeholder="예비 멍집사" autocomplete="off" enterkeyhint="done" aria-describedby="name-hint">
-      <p id="name-hint" class="name-hint">비워 두면 <b>예비 멍집사</b>로 응시해요 · 이름은 이 기기 밖으로 나가지 않아요</p>
+      <p id="name-hint" class="name-hint" data-i18n-html="nameHintHtml">비워 두면 <b>예비 멍집사</b>로 응시해요 · 이름은 이 기기 밖으로 나가지 않아요</p>
     </div>
 
-    <button type="button" id="btn-start" class="btn-primary">시험 시작하기 🐾</button>
-    <p class="fineprint">재미로 보는 모의고사예요 😄 실제 자격증이 아닙니다.<br>출처: 니더작센주 공개 예시문항 · 서울시 반려인능력시험 출제 영역을 바탕으로 재구성</p>
+    <button type="button" id="btn-start" class="btn-primary" data-i18n="btnStart">시험 시작하기 🐾</button>
+    <p class="fineprint" data-i18n-html="startFineHtml">재미로 보는 모의고사예요 😄 실제 자격증이 아닙니다.<br>출처: 니더작센주 공개 예시문항 · 서울시 반려인능력시험 출제 영역을 바탕으로 재구성</p>
 
-    <aside class="res-links" aria-label="@ohoraaus 스레드 안내">
-      <p class="rl-note">이 테스트 만든 사람 구경하러 가기</p>
+    <aside class="res-links" id="res-links" aria-label="@ohoraaus 스레드 안내">
+      <p class="rl-note" data-i18n="rlNote">이 테스트 만든 사람 구경하러 가기</p>
       <a class="rl-btn" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/></svg>
-        <span>@ohoraaus 스레드 구경하기</span>
+        <span data-i18n="rlBtn">@ohoraaus 스레드 구경하기</span>
         <span aria-hidden="true">↗</span>
       </a>
     </aside>
@@ -491,7 +562,7 @@ ul{ margin:0; padding:0; list-style:none; }
   <!-- ================= 결과 화면 ================= -->
   <section id="screen-result" class="screen result" hidden aria-label="반려견 양육 면허증 결과">
     <div class="result-head">
-      <p class="result-kicker">수고했어요, <span id="res-name">예비 멍집사</span>님 🐾</p>
+      <p class="result-kicker" id="res-kicker">수고했어요, <span id="res-name">예비 멍집사</span>님 🐾</p>
       <h1 class="result-title" id="res-title">합격이에요! 🎉</h1>
       <p class="result-sub" id="res-sub">90점 · 10문항 중 9개 정답</p>
     </div>
@@ -499,16 +570,16 @@ ul{ margin:0; padding:0; list-style:none; }
     <div class="cert" id="cert">
       <div class="cert-inner">
         <div class="cert-kicker">DOG OWNER LICENSE</div>
-        <h2 class="cert-title">반려견 양육 면허증</h2>
-        <div class="cert-sub">반려견 면허시험 · 실전 모의고사 · 70점 이상 합격</div>
+        <h2 class="cert-title" data-i18n="certTitle">반려견 양육 면허증</h2>
+        <div class="cert-sub" data-i18n="certSub">반려견 면허시험 · 실전 모의고사 · 70점 이상 합격</div>
         <div class="cert-dog" aria-hidden="true"><img src="dog-clay.png" alt="" width="400" height="400"></div>
-        <div class="cert-name-label">성명</div>
+        <div class="cert-name-label" data-i18n="certNameLabel">성명</div>
         <div class="cert-name" id="cert-name">예비 멍집사</div>
         <p class="cert-sentence" id="cert-sentence">위 사람은 반려견 양육 면허시험 모의고사에서 <b id="cert-score-inline">90점</b>을 취득하여 합격하였으므로 이 증서를 드립니다.</p>
         <div class="cert-grade g2" id="cert-grade">🐾 합격 · 성실한 반려인</div>
         <div class="cert-facts">
-          <div class="cert-fact"><span>점수</span><b id="cert-score">90 / 100점</b></div>
-          <div class="cert-fact"><span>정답</span><b id="cert-correct">9 / 10문항</b></div>
+          <div class="cert-fact"><span data-i18n="certScoreLabel">점수</span><b id="cert-score">90 / 100점</b></div>
+          <div class="cert-fact"><span data-i18n="certCorrectLabel">정답</span><b id="cert-correct">9 / 10문항</b></div>
         </div>
         <div class="cert-foot">
           <div class="cert-date" id="cert-date">2026년 12월 20일</div>
@@ -519,31 +590,31 @@ ul{ margin:0; padding:0; list-style:none; }
     </div>
 
     <div class="wrong-card">
-      <h2 class="wrong-title">📌 다시 볼 문제 <span class="wrong-count" id="wrong-count">0개</span></h2>
+      <h2 class="wrong-title">📌 <span id="wrong-title-text" data-i18n="wrongTitle">다시 볼 문제</span> <span class="wrong-count" id="wrong-count">0개</span></h2>
       <ul class="wrong-list" id="wrong-list"></ul>
     </div>
 
     <div class="result-actions">
-      <button type="button" id="btn-save" class="btn-primary">📥 면허증 이미지 저장</button>
-      <button type="button" id="btn-share" class="btn-soft">🔗 링크 복사 · 공유하기</button>
-      <button type="button" id="btn-retry" class="btn-ghost">🔁 다시 시험 보기</button>
+      <button type="button" id="btn-save" class="btn-primary" data-i18n="btnSave">📥 면허증 이미지 저장</button>
+      <button type="button" id="btn-share" class="btn-soft" data-i18n="btnShare">🔗 링크 복사 · 공유하기</button>
+      <button type="button" id="btn-retry" class="btn-ghost" data-i18n="btnRetry">🔁 다시 시험 보기</button>
     </div>
 
-    <aside class="shop-card" aria-label="반려견 추천 상품">
-      <h2 class="shop-title">🐾 합격 기념, 우리 멍멍 선물 어떠세요?</h2>
-      <p class="shop-sub">반려견과 함께 살 준비에 도움 되는 아이템을 모아 봤어요.</p>
+    <aside class="shop-card" id="shop-card" aria-label="반려견 추천 상품">
+      <h2 class="shop-title" data-i18n="shopTitle">🐾 합격 기념, 우리 멍멍 선물 어떠세요?</h2>
+      <p class="shop-sub" data-i18n="shopSub">반려견과 함께 살 준비에 도움 되는 아이템을 모아 봤어요.</p>
       <div class="shop-links">
         <a class="shop-btn" data-coupang="dog_snack" href="https://link.coupang.com/a/jDztrnFNZs" target="_blank" rel="noopener noreferrer">
-          <span>🦴 반려견 칭찬 간식 보러가기</span><span class="sb-arrow" aria-hidden="true">↗</span>
+          <span data-i18n="shopBtnSnack">🦴 반려견 칭찬 간식 보러가기</span><span class="sb-arrow" aria-hidden="true">↗</span>
         </a>
         <a class="shop-btn" data-coupang="dog_pad" href="https://link.coupang.com/a/jDzGRlRrUG" target="_blank" rel="noopener noreferrer">
-          <span>🧻 반려견 배변패드 보러가기</span><span class="sb-arrow" aria-hidden="true">↗</span>
+          <span data-i18n="shopBtnPad">🧻 반려견 배변패드 보러가기</span><span class="sb-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
       <p class="shop-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </aside>
 
-    <p class="fineprint">재미로 보는 모의고사예요 😄 실제 자격증이 아닙니다.<br>이미지와 결과는 이 기기에서만 만들어져요.</p>
+    <p class="fineprint" data-i18n-html="resultFineHtml">재미로 보는 모의고사예요 😄 실제 자격증이 아닙니다.<br>이미지와 결과는 이 기기에서만 만들어져요.</p>
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -555,153 +626,1020 @@ ul{ margin:0; padding:0; list-style:none; }
 
   var SHARE_URL = 'https://ohoraaus.github.io/dog-license/';
   var PASS_SCORE = 70;
-  var LETTERS = ['①', '②', '③', '④'];
   var TOTAL = 10;
+  var LANG_KEY = 'dog-license-lang';
 
-  var QUESTIONS = [
-    {
-      tag: '훈련',
-      short: '칭찬·보상 타이밍',
-      q: '강아지가 “앉아” 같은 원하는 행동을 해냈어요. 칭찬이나 간식은 언제 줘야 할까요?',
-      options: [
-        '30초에서 2분 사이에 천천히',
-        '정확히 5분 뒤에',
-        '최대 2초 이내, 바로',
-        '시간은 상관없으니 기분 좋을 때'
+  /* =========================================================
+     다국어 사전 (한국어 · English · 日本語 · 繁體中文)
+     ========================================================= */
+  var I18N = {
+
+    /* ---------------- 한국어 ---------------- */
+    ko: {
+      label: '한국어', htmlLang: 'ko', dateLocale: 'ko-KR', letters: ['①', '②', '③', '④'],
+      docTitle: '반려견 면허시험 — 개랑 같이 살 자격 돼?',
+      metaDesc: '개랑 같이 살 자격 돼? 독일 니더작센주 반려견 면허시험과 서울시 반려인능력시험 기출을 바탕으로 만든 10문항 모의고사. 70점 이상 합격하면 반려견 양육 면허증 발급!',
+      langLabel: '언어 선택',
+      startAria: '반려견 면허시험 시작 화면',
+      quizAria: '반려견 면허시험 문제',
+      resultAria: '반려견 양육 면허증 결과',
+      heroPill: '🐾 반려견 면허시험 · 실전 모의고사',
+      dogBubble: '멍!',
+      dogBadge: '70점 이상 합격',
+      heroTitleHtml: '개랑 같이<br><span class="hl">살 자격 돼?</span>',
+      heroSub: '독일 니더작센주 반려견 면허시험과 서울시 반려인능력시험 기출을 바탕으로 만든 10문항 모의고사 🐶',
+      info1Title: '총 10문항 · 4지선다',
+      info1Sub: '보기를 고르면 바로 정답과 해설이 떠요',
+      info2Title: '70점 이상 합격',
+      info2Sub: '독일 니더작센주 Hundeführerschein 실제 합격 기준',
+      info3Title: '반려견 양육 면허증 발급',
+      info3Sub: '결과를 이미지로 저장해 친구에게 공유할 수 있어요',
+      nameLabel: '응시자 이름',
+      namePlaceholder: '예비 멍집사',
+      nameHintHtml: '비워 두면 <b>예비 멍집사</b>로 응시해요 · 이름은 이 기기 밖으로 나가지 않아요',
+      btnStart: '시험 시작하기 🐾',
+      startFineHtml: '재미로 보는 모의고사예요 😄 실제 자격증이 아닙니다.<br>출처: 니더작센주 공개 예시문항 · 서울시 반려인능력시험 출제 영역을 바탕으로 재구성',
+      rlAsideAria: '@ohoraaus 스레드 안내',
+      rlNote: '이 테스트 만든 사람 구경하러 가기',
+      rlBtn: '@ohoraaus 스레드 구경하기',
+      defaultName: '예비 멍집사',
+      qCountTpl: '문제 <b>{n}</b> / 10',
+      progressAria: '시험 진행률',
+      progressValueTpl: '10문제 중 {n}번째',
+      optionsAria: '보기',
+      explainRight: '정답이에요! 🎉',
+      explainWrong: '아쉬워요! 😢',
+      answerPillPrefix: '정답 ',
+      btnNext: '다음 문제 →',
+      btnResult: '결과 보기 🐾',
+      announceQPrefix: '문제 ',
+      announceQSuffix: '번. ',
+      announceRight: '정답입니다.',
+      announceWrongPrefix: '아쉽습니다. 정답은 ',
+      announceWrongSuffix: '번입니다.',
+      resKickerPrefix: '수고했어요, ',
+      resKickerSuffix: '님 🐾',
+      resTitlePerfect: '완벽한 합격이에요! 🏆',
+      resTitlePass: '합격이에요! 🎉',
+      resTitleFail: '아쉽지만 불합격이에요 🥺',
+      resSubTpl: '{score}점 · 10문항 중 {correct}개 정답',
+      certTitle: '반려견 양육 면허증',
+      certSub: '반려견 면허시험 · 실전 모의고사 · 70점 이상 합격',
+      certNameLabel: '성명',
+      certSentencePrefix: '위 사람은 반려견 양육 면허시험 모의고사에서 ',
+      certSentencePass: '을 취득하여 합격하였으므로 이 증서를 드립니다.',
+      certSentenceFail: '을 취득하였으나 70점에 이르지 못하였습니다. 다음 도전을 응원합니다!',
+      certScoreWord: '{score}점',
+      certScoreLabel: '점수',
+      certScoreTpl: '{score} / 100점',
+      certCorrectLabel: '정답',
+      certCorrectTpl: '{correct} / 10문항',
+      certNoTpl: '제 {no} 호',
+      stampPass: '합격',
+      stampFail: '불합격',
+      wrongTitle: '다시 볼 문제',
+      wrongCountTpl: '{n}개',
+      allRight: '🎉 틀린 문제가 없어요! 완벽한 멍집사네요.',
+      yourAnswerPrefix: '내 답 ',
+      rightAnswerPrefix: '정답 ',
+      btnSave: '📥 면허증 이미지 저장',
+      btnShare: '🔗 링크 복사 · 공유하기',
+      btnRetry: '🔁 다시 시험 보기',
+      shopAria: '반려견 추천 상품',
+      shopTitle: '🐾 합격 기념, 우리 멍멍 선물 어떠세요?',
+      shopSub: '반려견과 함께 살 준비에 도움 되는 아이템을 모아 봤어요.',
+      shopBtnSnack: '🦴 반려견 칭찬 간식 보러가기',
+      shopBtnPad: '🧻 반려견 배변패드 보러가기',
+      resultFineHtml: '재미로 보는 모의고사예요 😄 실제 자격증이 아닙니다.<br>이미지와 결과는 이 기기에서만 만들어져요.',
+      toastCopied: '링크를 복사했어요! 친구에게 붙여넣어 보내 보세요 🐾',
+      toastCopyManualPrefix: '이 링크를 복사해 공유해 보세요: ',
+      toastSaved: '면허증 이미지를 저장했어요! 🐾',
+      toastSaveFail: '이미지 저장에 실패했어요 😢',
+      shareTextTpl: '🐶 반려견 면허시험 「개랑 같이 살 자격 돼?」에서 {score}점으로 {result}했어요! 너는 몇 점 나올까? 🐾',
+      sharePass: '합격',
+      shareFail: '도전',
+      filePrefix: '반려견양육면허증_',
+      fileFallback: '예비_멍집사',
+      canvSub: '반려견 면허시험 · 실전 모의고사',
+      canvNameLabel: '성 명',
+      canvLine1: '위 사람은 반려견 양육 면허시험 모의고사에서',
+      canvSmallPass: '을 취득하여 합격하였으므로',
+      canvSmallFail: '을 취득하였으나 70점에 이르지 못해',
+      canvLine3Pass: '이 증서를 드립니다.',
+      canvLine3Fail: '아쉽지만 다음 도전을 응원합니다.',
+      canvSummaryTpl: '점수 {score} / 100점  ·  정답 {correct} / 10문항',
+      canvFooter: '개랑 같이 살 자격 돼? · 반려견 면허시험 모의고사',
+      grades: [
+        { emoji: '🏆', label: '1급 프로 멍집사', desc: '완벽해요! 이 정도면 강아지가 먼저 믿고 따르겠는데요?' },
+        { emoji: '🐾', label: '합격 · 성실한 반려인', desc: '기본기가 탄탄해요. 틀린 문제만 복습하면 백점도 금방이에요!' },
+        { emoji: '🐣', label: '조금 더 공부가 필요해요', desc: '70점까지 조금 아쉬워요. 해설을 다시 읽고 한 번 더 도전해 봐요!' },
+        { emoji: '🚨', label: '면허 재시험 요망!', desc: '앗, 강아지와 함께 살려면 공부가 조금 더 필요해요. 해설을 읽고 재도전!' }
       ],
-      answer: 2,
-      explain: '강아지는 "행동 → 보상"을 아주 짧은 간격으로 연결해요. 2초가 지나면 무엇 때문에 칭찬받은 건지 헷갈려서 훈련 효과가 뚝 떨어져요.',
-      key: '칭찬·보상은 행동 직후 최대 2초 이내!'
+      questions: [
+        {
+          tag: '훈련',
+          short: '칭찬·보상 타이밍',
+          q: '강아지가 “앉아” 같은 원하는 행동을 해냈어요. 칭찬이나 간식은 언제 줘야 할까요?',
+          options: [
+            '30초에서 2분 사이에 천천히',
+            '정확히 5분 뒤에',
+            '최대 2초 이내, 바로',
+            '시간은 상관없으니 기분 좋을 때'
+          ],
+          answer: 2,
+          explain: '강아지는 "행동 → 보상"을 아주 짧은 간격으로 연결해요. 2초가 지나면 무엇 때문에 칭찬받은 건지 헷갈려서 훈련 효과가 뚝 떨어져요.',
+          key: '칭찬·보상은 행동 직후 최대 2초 이내!'
+        },
+        {
+          tag: '산책',
+          short: '아이들이 뛰어올 때',
+          q: '목줄을 풀고 산책하다가 멀리서 아이들이 뛰어오는 게 보여요. 어떻게 해야 할까요?',
+          options: [
+            '우리 강아지는 사람을 안 무니까 그냥 둔다',
+            '복종 훈련이 잘 돼 있으니 그냥 둔다',
+            '아이들에게 우선 멈추라고 큰 소리로 외친다',
+            '바로 목줄을 채운다'
+          ],
+          answer: 3,
+          explain: '갑자기 뛰어오는 아이들의 모습은 강아지의 추격·놀이 본능을 건드릴 수 있어요. 훈련 정도와 상관없이 바로 목줄을 채워 사고를 막는 게 최선이에요.',
+          key: '아이들이 뛰어오면 바로 목줄을 채우기!'
+        },
+        {
+          tag: '산책',
+          short: '상대가 강아지를 안고 다가올 때',
+          q: '산책 중인데, 멀리서 상대가 자기 강아지를 안고 다가와요. 나는 어떻게 할까요?',
+          options: [
+            '나도 내 강아지를 안고 지나간다',
+            '내 강아지를 불러 목줄을 채우고, 상대에게 냄새 맡거나 점프하지 않게 지나간다',
+            '내 강아지는 순하니 상대에게 강아지를 내려놓으라고 한다',
+            '내 강아지를 보내 상대 강아지와 인사시킨다'
+          ],
+          answer: 1,
+          explain: '상대가 강아지를 안았다는 건 "우리 개가 불편해요"라는 신호로 읽어 주세요. 내 강아지를 불러 목줄을 채우고, 상대의 몸에 냄새를 맡거나 점프하지 않도록 옆으로 지나가는 것이 예의예요.',
+          key: '상대가 안고 있으면 내 강아지도 목줄 채우고 조용히 지나가기!'
+        },
+        {
+          tag: '산책',
+          short: '목줄 산책 공격성 원인',
+          q: '같은 강아지인데 유독 목줄을 매고 산책할 때 다른 개에게 더 짖고 달려들어요. 왜일까요?',
+          options: [
+            '목줄을 무서워해서',
+            '목줄을 동료 강아지로 착각해서',
+            '목줄 때문에 자유롭게 움직이거나 피할 수 없어 더 쉽게 위협을 느껴서',
+            '목줄을 매면 성격이 공격적으로 변하는 병 때문'
+          ],
+          answer: 2,
+          explain: '목줄에 묶이면 도망치거나 거리를 조절할 수 없어요. 그래서 평소보다 작은 자극에도 "위협받았다"고 느껴 짖거나 달려들기 쉬워요. 도망칠 수 없는 상황에서 짖는 건 공격이 아니라 두려움의 표현일 때가 많아요.',
+          key: '목줄 반응은 "움직이지 못해 더 위협을 느끼는 것"!'
+        },
+        {
+          tag: '안전',
+          short: '여름철 차 안 방치',
+          q: '한여름, 산책하다 잠깐 편의점에 들러야 해요. 강아지를 차 안에 두고 갈 때 가장 안전한 방법은?',
+          options: [
+            '창문을 조금 열고 5분만 다녀온다',
+            '그늘에 세우고 창문을 조금 열어 둔다',
+            '털이 짧은 강아지는 괜찮으니 그냥 둔다',
+            '차 안에는 잠깐도 혼자 두지 않는다'
+          ],
+          answer: 3,
+          explain: '주차된 차 안은 몇 분 만에 사우나처럼 뜨거워져요. 강아지는 사람처럼 땀으로 열을 잘 못 빼서 짧은 시간에도 열사병·급사로 이어질 수 있어요. 그늘이나 살짝 연 창문으로는 해결되지 않아요.',
+          key: '여름철 주차된 차 안에는 잠깐도 혼자 두지 않기!'
+        },
+        {
+          tag: '성장',
+          short: '사회화 골든타임',
+          q: '어린 강아지가 새로운 사람·소리·환경을 무서워하지 않고 익숙해지기 좋은 "사회화 시기"는 언제일까요?',
+          options: [
+            '생후 1~2주',
+            '생후 3~12주, 첫 3~4개월 무렵',
+            '생후 6개월~1살',
+            '생후 1~2살'
+          ],
+          answer: 1,
+          explain: '생후 첫 몇 달은 뇌가 바깥 자극을 "괜찮은 것"으로 받아들이는 골든타임이에요. 이때 좋은 경험을 쌓으면 커서도 낯선 상황을 덜 무서워해요. 보통 생후 8주쯤 새 가족을 만나니 첫 한두 달이 특히 중요해요.',
+          key: '사회화 골든타임은 생후 3~12주(첫 3~4개월)!'
+        },
+        {
+          tag: '훈련',
+          short: '점프 버릇 교정 이유',
+          q: '강아지가 반가울 때 사람에게 점프하는 버릇. 어릴 때부터 고쳐야 하는 이유로 가장 맞는 것은?',
+          options: [
+            '점프는 반가움의 인사니까 그대로 둔다',
+            '작은 강아지는 옷을 찢거나 사람을 놀라게 못 하니 그대로 둔다',
+            '사람을 놀라게 하거나 넘어지게 하는 등 다치게 할 수 있어서',
+            '점프하는 강아지가 더 위엄 있어 보여서'
+          ],
+          answer: 2,
+          explain: '점프는 "반가워요"라는 뜻이지만, 어린이·어르신·낯선 사람은 놀라 넘어질 수 있고 옷이 찢기기도 해요. 크기와 상관없이 어릴 때부터 "사람을 만나면 앉아서 인사"를 가르쳐요.',
+          key: '점프는 사람을 놀라게 하거나 다치게 할 수 있어서 꼭 고치기!'
+        },
+        {
+          tag: '건강',
+          short: '치명적인 음식',
+          q: '다음 중 강아지에게 절대 주면 안 되는 음식 조합은?',
+          options: [
+            '삶은 닭가슴살',
+            '찐 당근',
+            '초콜릿과 포도',
+            '데친 오이'
+          ],
+          answer: 2,
+          explain: '초콜릿의 테오브로민은 심장·신경에 치명적이고, 포도·건포도는 신장 손상을 일으켜요. 양파·마늘·자일리톨(껌, 무설탕 간식)도 위험하니 냉장고에 있어도 절대 금지예요!',
+          key: '초콜릿·포도·양파·마늘·자일리톨은 절대 금지!'
+        },
+        {
+          tag: '행동',
+          short: '카밍시그널 찾기',
+          q: '낯선 개나 사람이 부담스러울 때 강아지가 보내는 "진정 신호(카밍 시그널)"가 아닌 것은?',
+          options: [
+            '하품을 한다',
+            '입술을 짧게 날름 핥는다',
+            '고개를 돌리거나 눈을 피한다',
+            '상대 눈을 똑바로 노려본다'
+          ],
+          answer: 3,
+          explain: '하품·입술 핥기·고개 돌리기는 "지금 좀 불편해요, 다툴 생각 없어요"라고 말하는 작은 신호예요. 반대로 눈을 똑바로 노려보는 건 긴장·경고 신호이니, 이런 신호가 보이면 멈추고 거리를 줘요.',
+          key: '하품·입술 핥기·고개 돌리기 = 진정 신호, 눈 노려보기 = 경고!'
+        },
+        {
+          tag: '생활',
+          short: '배변·혼자 있기 원칙',
+          q: '배변 교육과 혼자 있기 연습에 대한 설명으로 올바른 것은?',
+          options: [
+            '바닥에 실수가 있으면 그 자리에서 꼭 혼내야 한다',
+            '배변 성공 직후 바로 칭찬·간식, 혼자 있기 연습은 1초처럼 짧은 시간부터 조금씩 늘린다',
+            '외출 전에 1시간 산책으로 에너지를 잔뜩 빼 가면 좋다',
+            '문을 박살낼 때까지 울게 두고 나가야 빨리 적응한다'
+          ],
+          answer: 1,
+          explain: '배변 실수를 혼내면 "사람이 볼 때만 참는 법"을 배우기 쉬워요. 성공한 바로 그 순간(1~2초 안)에 칭찬·간식을 주세요. 분리불안은 출발 전 신호를 보이지 말고, 1초처럼 성공이 보장되는 짧은 시간부터 천천히 늘려요.',
+          key: '배변 성공은 직후 칭찬, 혼자 있기는 1초부터 조금씩!'
+        }
+      ]
     },
-    {
-      tag: '산책',
-      short: '아이들이 뛰어올 때',
-      q: '목줄을 풀고 산책하다가 멀리서 아이들이 뛰어오는 게 보여요. 어떻게 해야 할까요?',
-      options: [
-        '우리 강아지는 사람을 안 무니까 그냥 둔다',
-        '복종 훈련이 잘 돼 있으니 그냥 둔다',
-        '아이들에게 우선 멈추라고 큰 소리로 외친다',
-        '바로 목줄을 채운다'
+
+    /* ---------------- English ---------------- */
+    en: {
+      label: 'EN', htmlLang: 'en', dateLocale: 'en-US', letters: ['A', 'B', 'C', 'D'],
+      docTitle: 'Dog Owner License Test — Are You Fit to Live with a Dog?',
+      metaDesc: 'Are you fit to live with a dog? A 10-question practice test based on Germany\'s Lower Saxony dog owner license exam and Seoul\'s Pet Owner Aptitude Test. Score 70 or more to get your Dog Owner License!',
+      langLabel: 'Choose language',
+      startAria: 'Dog Owner License Test start screen',
+      quizAria: 'Dog Owner License Test questions',
+      resultAria: 'Dog Owner License result',
+      heroPill: '🐾 Dog Owner License Test · Practice Exam',
+      dogBubble: 'Woof!',
+      dogBadge: 'Pass at 70+',
+      heroTitleHtml: 'Are You Fit to<br><span class="hl">Live with a Dog?</span>',
+      heroSub: 'A 10-question practice test based on the Lower Saxony (Germany) dog owner license exam and the Seoul Pet Owner Aptitude Test 🐶',
+      info1Title: '10 questions · 4 choices',
+      info1Sub: 'Pick an answer and see the result and explanation right away',
+      info2Title: 'Pass with 70 or more',
+      info2Sub: 'The real passing score of Lower Saxony\'s Hundeführerschein',
+      info3Title: 'Get a Dog Owner License',
+      info3Sub: 'Save your result as an image and share it with friends',
+      nameLabel: 'Your name',
+      namePlaceholder: 'Future Dog Parent',
+      nameHintHtml: 'Leave it blank to take the test as <b>Future Dog Parent</b> · Your name never leaves this device',
+      btnStart: 'Start the Test 🐾',
+      startFineHtml: 'Just a fun practice quiz 😄 Not a real license.<br>Based on public sample questions from Lower Saxony and topics from the Seoul Pet Owner Aptitude Test',
+      rlAsideAria: '@ohoraaus on Threads',
+      rlNote: 'Take a look at the person behind this test',
+      rlBtn: 'Visit @ohoraaus on Threads',
+      defaultName: 'Future Dog Parent',
+      qCountTpl: 'Question <b>{n}</b> / 10',
+      progressAria: 'Test progress',
+      progressValueTpl: 'Question {n} of 10',
+      optionsAria: 'Answer choices',
+      explainRight: 'Correct! 🎉',
+      explainWrong: 'Not quite! 😢',
+      answerPillPrefix: 'Answer ',
+      btnNext: 'Next question →',
+      btnResult: 'See result 🐾',
+      announceQPrefix: 'Question ',
+      announceQSuffix: '. ',
+      announceRight: 'Correct.',
+      announceWrongPrefix: 'Not quite. The answer is ',
+      announceWrongSuffix: '.',
+      resKickerPrefix: 'Well done, ',
+      resKickerSuffix: '! 🐾',
+      resTitlePerfect: 'Perfect pass! 🏆',
+      resTitlePass: 'You passed! 🎉',
+      resTitleFail: 'Not this time 🥺',
+      resSubTpl: '{score} points · {correct} of 10 correct',
+      certTitle: 'Dog Owner License',
+      certSub: 'Dog Owner License Test · Practice Exam · Pass at 70+',
+      certNameLabel: 'NAME',
+      certSentencePrefix: 'The above person scored ',
+      certSentencePass: ' on the Dog Owner License Practice Exam and has passed. This certificate is hereby awarded.',
+      certSentenceFail: ' on the Dog Owner License Practice Exam, below the 70-point pass mark. Better luck next time!',
+      certScoreWord: '{score} points',
+      certScoreLabel: 'Score',
+      certScoreTpl: '{score} / 100',
+      certCorrectLabel: 'Correct',
+      certCorrectTpl: '{correct} / 10',
+      certNoTpl: 'No. {no}',
+      stampPass: 'PASS',
+      stampFail: 'FAIL',
+      wrongTitle: 'Questions to Review',
+      wrongCountTpl: '{n}',
+      allRight: '🎉 No wrong answers — a perfect dog parent!',
+      yourAnswerPrefix: 'Your answer ',
+      rightAnswerPrefix: 'Answer ',
+      btnSave: '📥 Save license image',
+      btnShare: '🔗 Copy link · Share',
+      btnRetry: '🔁 Retake the test',
+      shopAria: 'Recommended dog products',
+      shopTitle: '🐾 Celebrating your pass — a little gift for your pup?',
+      shopSub: 'A few picks to help you get ready for life with your dog.',
+      shopBtnSnack: '🦴 See dog treats',
+      shopBtnPad: '🧻 See pee pads',
+      resultFineHtml: 'Just a fun practice quiz 😄 Not a real license.<br>Your image and results are made only on this device.',
+      toastCopied: 'Link copied! Paste it to a friend to share 🐾',
+      toastCopyManualPrefix: 'Copy this link to share: ',
+      toastSaved: 'License image saved! 🐾',
+      toastSaveFail: 'Couldn\'t save the image 😢',
+      shareTextTpl: '🐶 I scored {score} on the "Are You Fit to Live with a Dog?" Dog Owner License Test! {result} How many points would you get? 🐾',
+      sharePass: 'I passed! 🎉',
+      shareFail: 'So close — I\'ll try again!',
+      filePrefix: 'dog_license_',
+      fileFallback: 'Future_Dog_Parent',
+      canvSub: 'Dog Owner License Test · Practice Exam',
+      canvNameLabel: 'NAME',
+      canvLine1: 'This certifies that the above person scored',
+      canvSmallPass: ' on the Dog Owner License Practice Exam and passed.',
+      canvSmallFail: ' on the Dog Owner License Practice Exam — just short of the 70-point pass mark.',
+      canvLine3Pass: 'This certificate is hereby awarded.',
+      canvLine3Fail: 'We\'re cheering for your next try!',
+      canvSummaryTpl: 'Score {score} / 100  ·  Correct {correct} / 10',
+      canvFooter: 'Are You Fit to Live with a Dog? · Dog Owner License Practice Exam',
+      grades: [
+        { emoji: '🏆', label: 'Level 1 Pro Dog Parent', desc: 'Perfect! Your dog would trust and follow you right away.' },
+        { emoji: '🐾', label: 'Pass · Dedicated Dog Parent', desc: 'Solid basics. Review just the ones you missed and a 100 is right around the corner!' },
+        { emoji: '🐣', label: 'A Little More Study Needed', desc: 'Almost at 70. Read the explanations again and give it another go!' },
+        { emoji: '🚨', label: 'Retake Required!', desc: 'Looks like you need a bit more study before living with a dog. Read the explanations and try again!' }
       ],
-      answer: 3,
-      explain: '갑자기 뛰어오는 아이들의 모습은 강아지의 추격·놀이 본능을 건드릴 수 있어요. 훈련 정도와 상관없이 바로 목줄을 채워 사고를 막는 게 최선이에요.',
-      key: '아이들이 뛰어오면 바로 목줄을 채우기!'
+      questions: [
+        {
+          tag: 'Training',
+          short: 'Praise & reward timing',
+          q: 'Your dog just did what you asked, like "sit." When should you give the praise or treat?',
+          options: [
+            'Slowly, between 30 seconds and 2 minutes later',
+            'Exactly 5 minutes later',
+            'Right away — within 2 seconds at most',
+            'Any time works, whenever you feel like it'
+          ],
+          answer: 2,
+          explain: 'Dogs connect "action → reward" only across a very short gap. If more than 2 seconds pass, your dog gets confused about what earned the praise, and training loses its effect.',
+          key: 'Praise and rewards: within 2 seconds of the action!'
+        },
+        {
+          tag: 'Walks',
+          short: 'When kids run toward you',
+          q: 'You\'re walking off-leash when you see kids running toward you from a distance. What should you do?',
+          options: [
+            'My dog doesn\'t bite people, so leave it',
+            'My dog is well trained, so leave it',
+            'Shout loudly for the kids to stop first',
+            'Put the leash on right away'
+          ],
+          answer: 3,
+          explain: 'Kids suddenly running toward you can trigger your dog\'s chase and play instincts. No matter how well trained your dog is, putting the leash on right away is the best way to prevent an accident.',
+          key: 'Kids running over? Put the leash on right away!'
+        },
+        {
+          tag: 'Walks',
+          short: 'When someone carries their dog',
+          q: 'You\'re out on a walk and someone approaches from a distance carrying their dog. What should you do?',
+          options: [
+            'Carry my dog too and walk past',
+            'Call my dog, put on the leash, and pass by so my dog doesn\'t sniff or jump on them',
+            'My dog is gentle, so tell them to put their dog down',
+            'Send my dog over to greet their dog'
+          ],
+          answer: 1,
+          explain: 'Someone holding their dog is a signal that says "my dog is uncomfortable." Call your dog, clip on the leash, and pass by without letting your dog sniff or jump on them — that\'s good manners.',
+          key: 'If they\'re carrying their dog, leash yours and pass quietly!'
+        },
+        {
+          tag: 'Walks',
+          short: 'Leash reactivity',
+          q: 'It\'s the same dog, but on a leash it barks and lunges at other dogs much more. Why?',
+          options: [
+            'It\'s afraid of the leash',
+            'It mistakes the leash for another dog',
+            'The leash keeps it from moving freely or retreating, so it feels threatened more easily',
+            'It has an illness that turns its personality aggressive when leashed'
+          ],
+          answer: 2,
+          explain: 'When a dog is tethered by a leash, it can\'t run away or control its distance. So even a smaller trigger than usual feels like a threat, and it\'s more likely to bark or lunge. Barking when it can\'t escape is often an expression of fear, not aggression.',
+          key: 'Leash reactivity = "can\'t move away, so feels more threatened"!'
+        },
+        {
+          tag: 'Safety',
+          short: 'Cars in midsummer',
+          q: 'In the middle of summer, you need to stop at a convenience store for a moment during a walk. What is the safest way to leave your dog in the car?',
+          options: [
+            'Crack the window and go in for just 5 minutes',
+            'Park in the shade and crack the window',
+            'Short-haired dogs are fine, so leave it',
+            'Never leave a dog alone in a car, even for a moment'
+          ],
+          answer: 3,
+          explain: 'A parked car turns into a sauna within minutes. Dogs can\'t cool down well through sweat like people can, so even a short time can lead to heatstroke or sudden death. Shade and a slightly open window are not enough.',
+          key: 'Never leave a dog alone in a parked car in summer, not even briefly!'
+        },
+        {
+          tag: 'Growth',
+          short: 'Socialization window',
+          q: 'When is the "socialization period" when a puppy best learns not to fear new people, sounds, and environments?',
+          options: [
+            '1–2 weeks after birth',
+            '3–12 weeks old, around the first 3–4 months',
+            '6 months to 1 year old',
+            '1–2 years old'
+          ],
+          answer: 1,
+          explain: 'The first few months are a golden window when the brain accepts outside stimuli as "okay." Good experiences then make a dog less fearful of unfamiliar situations later in life. Puppies usually join a new family around 8 weeks old, so the first month or two is especially important.',
+          key: 'The socialization window is 3–12 weeks old (the first 3–4 months)!'
+        },
+        {
+          tag: 'Training',
+          short: 'Why stop jumping',
+          q: 'Your dog jumps up on people when excited. What is the best reason to fix this habit early?',
+          options: [
+            'Jumping is just a happy greeting, so leave it',
+            'Small dogs can\'t tear clothes or startle people, so leave it',
+            'It can startle people or knock them over, causing injuries',
+            'Dogs that jump look more dignified'
+          ],
+          answer: 2,
+          explain: 'Jumping means "I\'m so happy to see you," but children, older adults, and strangers can be startled, knocked over, or have their clothes torn. Regardless of size, teach "sit to greet people" from puppyhood.',
+          key: 'Jumping can startle or hurt people — fix it early, whatever the size!'
+        },
+        {
+          tag: 'Health',
+          short: 'Dangerous foods',
+          q: 'Which of these food combinations must you never give a dog?',
+          options: [
+            'Boiled chicken breast',
+            'Steamed carrot',
+            'Chocolate and grapes',
+            'Blanched cucumber'
+          ],
+          answer: 2,
+          explain: 'Theobromine in chocolate is dangerous to the heart and nerves, and grapes and raisins cause kidney damage. Onions, garlic, and xylitol (gum, sugar-free snacks) are also dangerous — never give them, even if they\'re right there in the fridge!',
+          key: 'Never: chocolate, grapes, onions, garlic, xylitol!'
+        },
+        {
+          tag: 'Behavior',
+          short: 'Calming signals',
+          q: 'When a strange dog or person makes a dog uneasy, which of these is NOT a "calming signal" it sends?',
+          options: [
+            'Yawning',
+            'Briefly flicking its tongue over its lips',
+            'Turning its head away or avoiding eye contact',
+            'Staring directly into the other\'s eyes'
+          ],
+          answer: 3,
+          explain: 'Yawning, lip-licking, and turning the head away are small signals that say "I\'m a bit uncomfortable right now, I don\'t want a fight." Staring straight into someone\'s eyes, on the other hand, is a sign of tension or a warning — if you see it, pause and give space.',
+          key: 'Yawn, lip-lick, look away = calming signals; hard stare = warning!'
+        },
+        {
+          tag: 'Daily life',
+          short: 'Potty & alone time',
+          q: 'Which statement about potty training and alone-time practice is correct?',
+          options: [
+            'If there\'s an accident on the floor, scold the dog right there',
+            'Praise and treat right after a potty success; start alone time with very short moments, like 1 second, and build up slowly',
+            'A 1-hour walk before going out to burn off energy is great',
+            'Let the dog cry until it destroys the door — it adapts faster that way'
+          ],
+          answer: 1,
+          explain: 'Scolding potty accidents tends to teach a dog to "hold it only when people are watching." Praise and treat the very moment it succeeds (within 1–2 seconds). For separation anxiety, don\'t show departure cues, and start with brief, guaranteed-success moments like 1 second, then build up slowly.',
+          key: 'Praise right after potty success; alone time starts at 1 second and grows slowly!'
+        }
+      ]
     },
-    {
-      tag: '산책',
-      short: '상대가 강아지를 안고 다가올 때',
-      q: '산책 중인데, 멀리서 상대가 자기 강아지를 안고 다가와요. 나는 어떻게 할까요?',
-      options: [
-        '나도 내 강아지를 안고 지나간다',
-        '내 강아지를 불러 목줄을 채우고, 상대에게 냄새 맡거나 점프하지 않게 지나간다',
-        '내 강아지는 순하니 상대에게 강아지를 내려놓으라고 한다',
-        '내 강아지를 보내 상대 강아지와 인사시킨다'
+
+    /* ---------------- 日本語 ---------------- */
+    ja: {
+      label: '日本語', htmlLang: 'ja', dateLocale: 'ja-JP', letters: ['①', '②', '③', '④'],
+      docTitle: '愛犬飼育免許テスト — 犬と一緒に暮らせる？',
+      metaDesc: '犬と一緒に暮らせる？ドイツ・ニーダーザクセン州の愛犬飼育免許テストとソウル市ペットオーナー能力試験をもとに作った全10問の模擬テスト。70点以上で合格すると愛犬飼育免許証を発行！',
+      langLabel: '言語を選択',
+      startAria: '愛犬飼育免許テスト スタート画面',
+      quizAria: '愛犬飼育免許テスト 問題',
+      resultAria: '愛犬飼育免許証 結果',
+      heroPill: '🐾 愛犬飼育免許テスト · 実戦模擬テスト',
+      dogBubble: 'ワン！',
+      dogBadge: '70点以上で合格',
+      heroTitleHtml: '犬と一緒に<br><span class="hl">暮らせる？</span>',
+      heroSub: 'ドイツ・ニーダーザクセン州の愛犬飼育免許テストとソウル市ペットオーナー能力試験の出題をもとに作った全10問の模擬テスト 🐶',
+      info1Title: '全10問・4択',
+      info1Sub: '選択肢を選ぶとすぐに正解と解説が出ます',
+      info2Title: '70点以上で合格',
+      info2Sub: 'ドイツ・ニーダーザクセン州 Hundeführerschein の実際の合格基準',
+      info3Title: '愛犬飼育免許証を発行',
+      info3Sub: '結果を画像で保存して友だちにシェアできます',
+      nameLabel: '受験者名',
+      namePlaceholder: '見習い飼い主',
+      nameHintHtml: '空欄のままなら<b>見習い飼い主</b>として受験します · 名前がこの端末の外に出ることはありません',
+      btnStart: 'テストを始める 🐾',
+      startFineHtml: '楽しみのための模擬テストです 😄 本物の資格証ではありません。<br>出典：ニーダーザクセン州公開例題・ソウル市ペットオーナー能力試験の出題分野をもとに再構成',
+      rlAsideAria: '@ohoraaus の Threads 案内',
+      rlNote: 'このテストを作った人を見に行く',
+      rlBtn: '@ohoraaus の Threads を見る',
+      defaultName: '見習い飼い主',
+      qCountTpl: '第<b>{n}</b>問 / 10',
+      progressAria: 'テストの進行状況',
+      progressValueTpl: '10問中{n}問目',
+      optionsAria: '選択肢',
+      explainRight: '正解！🎉',
+      explainWrong: 'おしい！😢',
+      answerPillPrefix: '正解 ',
+      btnNext: '次の問題 →',
+      btnResult: '結果を見る 🐾',
+      announceQPrefix: '第',
+      announceQSuffix: '問。',
+      announceRight: '正解です。',
+      announceWrongPrefix: '残念。正解は ',
+      announceWrongSuffix: ' 番です。',
+      resKickerPrefix: '',
+      resKickerSuffix: 'さん、お疲れさま 🐾',
+      resTitlePerfect: 'パーフェクト合格！🏆',
+      resTitlePass: '合格です！🎉',
+      resTitleFail: '残念、不合格です 🥺',
+      resSubTpl: '{score}点 · 10問中{correct}問正解',
+      certTitle: '愛犬飼育免許証',
+      certSub: '愛犬飼育免許テスト · 実戦模擬テスト · 70点以上で合格',
+      certNameLabel: '氏名',
+      certSentencePrefix: '上記の者は愛犬飼育免許模擬テストにおいて',
+      certSentencePass: 'を取得し、合格しました。ここにこの証明書を授与します。',
+      certSentenceFail: 'を取得しましたが、70点に届きませんでした。次回の挑戦を応援しています！',
+      certScoreWord: '{score}点',
+      certScoreLabel: '得点',
+      certScoreTpl: '{score} / 100点',
+      certCorrectLabel: '正解',
+      certCorrectTpl: '{correct} / 10問',
+      certNoTpl: '第 {no} 号',
+      stampPass: '合格',
+      stampFail: '不合格',
+      wrongTitle: 'もう一度見る問題',
+      wrongCountTpl: '{n}問',
+      allRight: '🎉 間違えた問題はありません！パーフェクトな飼い主さんですね。',
+      yourAnswerPrefix: 'あなたの答え ',
+      rightAnswerPrefix: '正解 ',
+      btnSave: '📥 免許証画像を保存',
+      btnShare: '🔗 リンクをコピー・シェア',
+      btnRetry: '🔁 もう一度テストを受ける',
+      shopAria: '犬のおすすめグッズ',
+      shopTitle: '🐾 合格記念に、うちのワンちゃんへのプレゼントはいかが？',
+      shopSub: '愛犬と暮らす準備に役立つアイテムを集めました。',
+      shopBtnSnack: '🦴 愛犬のおやつを見る',
+      shopBtnPad: '🧻 ペットシーツを見る',
+      resultFineHtml: '楽しみのための模擬テストです 😄 本物の資格証ではありません。<br>画像と結果はこの端末の中だけで作られます。',
+      toastCopied: 'リンクをコピーしました！友だちに貼り付けて送ってみてね 🐾',
+      toastCopyManualPrefix: 'このリンクをコピーしてシェアしてください：',
+      toastSaved: '免許証の画像を保存しました！🐾',
+      toastSaveFail: '画像を保存できませんでした 😢',
+      shareTextTpl: '🐶 「犬と一緒に暮らせる？」愛犬飼育免許テストで{score}点、結果は{result}！あなたは何点とれる？🐾',
+      sharePass: '合格',
+      shareFail: '不合格（再挑戦）',
+      filePrefix: '愛犬飼育免許証_',
+      fileFallback: '見習い飼い主',
+      canvSub: '愛犬飼育免許テスト · 実戦模擬テスト',
+      canvNameLabel: '氏 名',
+      canvLine1: '上記の者は愛犬飼育免許模擬テストにおいて',
+      canvSmallPass: 'を取得し合格しました。',
+      canvSmallFail: 'を取得しましたが、合格基準の70点に届きませんでした。',
+      canvLine3Pass: 'よってこの証明書を授与します。',
+      canvLine3Fail: '次回の挑戦を応援しています。',
+      canvSummaryTpl: '得点 {score} / 100点  ·  正解 {correct} / 10問',
+      canvFooter: '犬と一緒に暮らせる？ · 愛犬飼育免許模擬テスト',
+      grades: [
+        { emoji: '🏆', label: '1級プロ飼い主', desc: 'パーフェクト！これなら愛犬が先に信頼してついてきそうですね。' },
+        { emoji: '🐾', label: '合格 · まじめな飼い主', desc: '基礎はしっかりしています。間違えた問題だけ復習すれば100点もすぐですよ！' },
+        { emoji: '🐣', label: 'もう少し勉強が必要です', desc: 'あと少しで70点。解説をもう一度読んでもう一回挑戦してみましょう！' },
+        { emoji: '🚨', label: '再試験が必要！', desc: '愛犬と暮らすにはもう少し勉強が必要ですね。解説を読んで再挑戦！' }
       ],
-      answer: 1,
-      explain: '상대가 강아지를 안았다는 건 "우리 개가 불편해요"라는 신호로 읽어 주세요. 내 강아지를 불러 목줄을 채우고, 상대의 몸에 냄새를 맡거나 점프하지 않도록 옆으로 지나가는 것이 예의예요.',
-      key: '상대가 안고 있으면 내 강아지도 목줄 채우고 조용히 지나가기!'
+      questions: [
+        {
+          tag: 'しつけ',
+          short: 'ほめ方・ごほうびのタイミング',
+          q: '犬が「おすわり」など、してほしい行動をできました。ほめ言葉やおやつはいつあげるといい？',
+          options: [
+            '30秒〜2分のあいだに、ゆっくり',
+            '正確に5分後',
+            '最大2秒以内、すぐに',
+            '時間は関係ないので気分がいいときに'
+          ],
+          answer: 2,
+          explain: '犬は「行動 → ごほうび」をとても短い間隔で結びつけます。2秒を過ぎると何をほめられたのか分からなくなって、しつけの効果がぐっと下がります。',
+          key: 'ほめ言葉・ごほうびは行動の直後、2秒以内に！'
+        },
+        {
+          tag: '散歩',
+          short: '子どもが走ってくるとき',
+          q: 'ノーリードで散歩中、遠くから子どもが走ってくるのが見えました。どうすればいい？',
+          options: [
+            'うちの犬は人を噛まないからそのまま',
+            'しつけができているからそのまま',
+            'まず子どもに止まるよう大声で叫ぶ',
+            'すぐにリードをつける'
+          ],
+          answer: 3,
+          explain: '急に走ってくる子どもの姿は、犬の追いかける・遊ぶ本能を刺激することがあります。しつけの程度に関係なく、すぐにリードをつけて事故を防ぐのがいちばんです。',
+          key: '子どもが走ってきたら、すぐリードをつける！'
+        },
+        {
+          tag: '散歩',
+          short: '相手が犬を抱いて近づいてくるとき',
+          q: '散歩中、遠くから相手が自分の犬を抱いて近づいてきました。あなたはどうする？',
+          options: [
+            '自分も犬を抱いてすれ違う',
+            '自分の犬を呼んでリードをつけ、相手に匂いを嗅いだり飛びついたりしないようにしてすれ違う',
+            'うちの犬はおとなしいから、犬を下ろすよう相手に言う',
+            '自分の犬を放して相手の犬に挨拶させる'
+          ],
+          answer: 1,
+          explain: '相手が犬を抱いているのは「うちの犬が苦手なんです」という合図と受け取りましょう。自分の犬を呼んでリードをつけ、相手に匂いを嗅いだり飛びついたりしないよう横を通るのがマナーです。',
+          key: '相手が抱いているときは、自分の犬もリードをつけて静かにすれ違う！'
+        },
+        {
+          tag: '散歩',
+          short: 'リード散歩での反応',
+          q: '同じ犬なのに、リードをつけて散歩しているときだけ他の犬によく吠えて飛びかかります。なぜ？',
+          options: [
+            'リードが怖いから',
+            'リードを仲間の犬と勘違いしているから',
+            'リードのせいで自由に動いたり逃げたりできず、より脅威を感じやすいから',
+            'リードをつけると性格が攻撃的になる病気だから'
+          ],
+          answer: 2,
+          explain: 'リードにつながれると、逃げたり距離を調節したりできません。だから普段より小さな刺激にも「脅かされた」と感じて、吠えたり飛びかかったりしやすくなります。逃げられない状況での吠えは、攻撃ではなく恐怖の表現であることが多いです。',
+          key: 'リードでの反応は「動けないからより脅威を感じる」から！'
+        },
+        {
+          tag: '安全',
+          short: '夏の車内放置',
+          q: '真夏の散歩中、ちょっとコンビニに寄らなければなりません。犬を車に残して行くとき、いちばん安全な方法は？',
+          options: [
+            '窓を少し開けて5分だけ行ってくる',
+            '日陰に停めて窓を少し開けておく',
+            '毛の短い犬は大丈夫だからそのまま',
+            '車内にはちょっとの間もひとりで残さない'
+          ],
+          answer: 3,
+          explain: '駐車した車内は数分でサウナのように暑くなります。犬は人ほど汗でうまく熱を逃がせないので、短い時間でも熱中症や急死につながることがあります。日陰や少し開けた窓では解決しません。',
+          key: '夏の駐車車内にはちょっとの間もひとりで残さない！'
+        },
+        {
+          tag: '成長',
+          short: '社会化のゴールデンタイム',
+          q: '子犬が新しい人・音・環境を怖がらずに慣れていくのに良い「社会化期」はいつごろ？',
+          options: [
+            '生後1〜2週',
+            '生後3〜12週、最初の3〜4か月ごろ',
+            '生後6か月〜1歳',
+            '生後1〜2歳'
+          ],
+          answer: 1,
+          explain: '生後数か月は、脳が外の刺激を「大丈夫なもの」として受け入れるゴールデンタイムです。この時期に良い経験を積むと、大きくなってからも慣れない状況を怖がりにくくなります。ふつう生後8週ごろに新しい家族と出会うので、最初の1〜2か月は特に大切です。',
+          key: '社会化のゴールデンタイムは生後3〜12週（最初の3〜4か月）！'
+        },
+        {
+          tag: 'しつけ',
+          short: '飛びつきぐせを直す理由',
+          q: '犬がうれしいときに人に飛びつくくせ。子犬のうちから直すべき理由として最も正しいのは？',
+          options: [
+            '飛びつきはうれしい挨拶だからそのままでいい',
+            '小さな犬は服を破ったり人を驚かせたりしないからそのままでいい',
+            '人を驚かせたり転ばせたりしてケガをさせる可能性があるから',
+            '飛びつく犬のほうが貫禄があるから'
+          ],
+          answer: 2,
+          explain: '飛びつきは「うれしいよ」という意味ですが、子ども・お年寄り・知らない人は驚いて転んだり、服が破れたりすることもあります。大きさに関係なく、子犬のうちから「人に会ったらおすわりであいさつ」を教えましょう。',
+          key: '飛びつきは人を驚かせたりケガさせたりするので、必ず直す！'
+        },
+        {
+          tag: '健康',
+          short: '命に関わる食べ物',
+          q: '次のうち、犬に絶対に与えてはいけない食べ物の組み合わせは？',
+          options: [
+            'ゆでた鶏むね肉',
+            '蒸したにんじん',
+            'チョコレートとぶどう',
+            '下ゆでしたきゅうり'
+          ],
+          answer: 2,
+          explain: 'チョコレートのテオブロミンは心臓・神経に命に関わる毒で、ぶどう・レーズンは腎臓障害を引き起こします。たまねぎ・にんにく・キシリトール（ガム、シュガーレスおやつ）も危険なので、冷蔵庫にあっても絶対にあげないでください！',
+          key: 'チョコ・ぶどう・たまねぎ・にんにく・キシリトールは絶対禁止！'
+        },
+        {
+          tag: '行動',
+          short: 'カーミングシグナル',
+          q: '知らない犬や人が苦手なとき、犬が送る「落ち着きのサイン（カーミングシグナル）」ではないものは？',
+          options: [
+            'あくびをする',
+            '唇をちょっとなめる',
+            '頭をそらしたり目をそらしたりする',
+            '相手の目をじっと見つめる'
+          ],
+          answer: 3,
+          explain: 'あくび・唇なめ・顔をそらすのは「いま少し居心地が悪いけど、ケンカする気はないよ」という小さなサインです。反対に目をじっと見つめるのは緊張・警告のサインなので、見えたら止めて距離を取りましょう。',
+          key: 'あくび・唇なめ・顔をそらす＝落ち着きのサイン、にらみつけ＝警告！'
+        },
+        {
+          tag: '暮らし',
+          short: 'トイレとお留守番の原則',
+          q: 'トイレトレーニングとお留守番の練習について、正しい説明は？',
+          options: [
+            '床で失敗したらその場で必ず叱る',
+            'トイレに成功した直後にほめておやつ、お留守番の練習は1秒のような短い時間から少しずつ増やす',
+            '出かける前に1時間散歩してエネルギーをたっぷり使わせるといい',
+            'ドアを壊すまで鳴かせてから出かけると早く慣れる'
+          ],
+          answer: 1,
+          explain: 'トイレの失敗を叱ると、「人が見ているときだけ我慢する方法」を覚えやすくなります。成功したその瞬間（1〜2秒以内）にほめておやつをあげましょう。分離不安は、出かける前のサインを見せず、1秒のように確実に成功する短い時間からゆっくり増やします。',
+          key: 'トイレ成功は直後にほめる、お留守番は1秒から少しずつ！'
+        }
+      ]
     },
-    {
-      tag: '산책',
-      short: '목줄 산책 공격성 원인',
-      q: '같은 강아지인데 유독 목줄을 매고 산책할 때 다른 개에게 더 짖고 달려들어요. 왜일까요?',
-      options: [
-        '목줄을 무서워해서',
-        '목줄을 동료 강아지로 착각해서',
-        '목줄 때문에 자유롭게 움직이거나 피할 수 없어 더 쉽게 위협을 느껴서',
-        '목줄을 매면 성격이 공격적으로 변하는 병 때문'
+
+    /* ---------------- 繁體中文 ---------------- */
+    zh: {
+      label: '繁體中文', htmlLang: 'zh-Hant', dateLocale: 'zh-TW', letters: ['①', '②', '③', '④'],
+      docTitle: '狗狗飼養執照測驗 — 你夠格和狗狗一起生活嗎？',
+      metaDesc: '你夠格和狗狗一起生活嗎？根據德國下薩克森州狗狗飼養執照考試與首爾市寵物主人能力測驗題庫製作的全10題模擬測驗。70分以上合格即可獲發狗狗飼養執照！',
+      langLabel: '選擇語言',
+      startAria: '狗狗飼養執照測驗 開始畫面',
+      quizAria: '狗狗飼養執照測驗 題目',
+      resultAria: '狗狗飼養執照 結果',
+      heroPill: '🐾 狗狗飼養執照測驗 · 實戰模擬測驗',
+      dogBubble: '汪！',
+      dogBadge: '70分以上合格',
+      heroTitleHtml: '你夠格和狗狗<br><span class="hl">一起生活嗎？</span>',
+      heroSub: '根據德國下薩克森州狗狗飼養執照考試與首爾市寵物主人能力測驗題庫製作的全10題模擬測驗 🐶',
+      info1Title: '共10題 · 四選一',
+      info1Sub: '選好答案後立即顯示正解與解析',
+      info2Title: '70分以上合格',
+      info2Sub: '德國下薩克森州 Hundeführerschein 實際合格標準',
+      info3Title: '發放狗狗飼養執照',
+      info3Sub: '可將結果存成圖片分享給朋友',
+      nameLabel: '考生姓名',
+      namePlaceholder: '見習狗奴',
+      nameHintHtml: '留空將以<b>見習狗奴</b>身分應考 · 姓名不會離開這台裝置',
+      btnStart: '開始測驗 🐾',
+      startFineHtml: '這是趣味模擬測驗 😄 並非正式證照。<br>來源：根據下薩克森州公開例題與首爾市寵物主人能力測驗出題範圍重新編寫',
+      rlAsideAria: '@ohoraaus 的 Threads',
+      rlNote: '看看這個測驗的製作人',
+      rlBtn: '逛逛 @ohoraaus 的 Threads',
+      defaultName: '見習狗奴',
+      qCountTpl: '第 <b>{n}</b> 題 / 10',
+      progressAria: '測驗進度',
+      progressValueTpl: '第 {n} 題，共 10 題',
+      optionsAria: '選項',
+      explainRight: '答對了！🎉',
+      explainWrong: '好可惜！😢',
+      answerPillPrefix: '正解 ',
+      btnNext: '下一題 →',
+      btnResult: '查看結果 🐾',
+      announceQPrefix: '第 ',
+      announceQSuffix: ' 題。',
+      announceRight: '答對了。',
+      announceWrongPrefix: '好可惜，正解是 ',
+      announceWrongSuffix: '。',
+      resKickerPrefix: '',
+      resKickerSuffix: '，辛苦了！🐾',
+      resTitlePerfect: '完美通過！🏆',
+      resTitlePass: '恭喜合格！🎉',
+      resTitleFail: '差一點，這次沒通過 🥺',
+      resSubTpl: '{score} 分 · 10 題中答對 {correct} 題',
+      certTitle: '狗狗飼養執照',
+      certSub: '狗狗飼養執照測驗 · 實戰模擬測驗 · 70分以上合格',
+      certNameLabel: '姓名',
+      certSentencePrefix: '上列人士於狗狗飼養執照模擬測驗中取得',
+      certSentencePass: '，成績合格，特頒此證。',
+      certSentenceFail: '，未達70分合格標準。下次再加油！',
+      certScoreWord: '{score}分',
+      certScoreLabel: '分數',
+      certScoreTpl: '{score} / 100分',
+      certCorrectLabel: '答對',
+      certCorrectTpl: '{correct} / 10題',
+      certNoTpl: '第 {no} 號',
+      stampPass: '合格',
+      stampFail: '不合格',
+      wrongTitle: '再看一次的問題',
+      wrongCountTpl: '{n} 題',
+      allRight: '🎉 沒有答錯的題目！你真是完美的狗奴。',
+      yourAnswerPrefix: '你的答案 ',
+      rightAnswerPrefix: '正解 ',
+      btnSave: '📥 儲存執照圖片',
+      btnShare: '🔗 複製連結 · 分享',
+      btnRetry: '🔁 再測一次',
+      shopAria: '狗狗推薦商品',
+      shopTitle: '🐾 慶祝合格，送家裡的狗狗一份禮物吧？',
+      shopSub: '幫你準備和狗狗一起生活的實用好物。',
+      shopBtnSnack: '🦴 看看狗狗獎勵零食',
+      shopBtnPad: '🧻 看看狗狗尿墊',
+      resultFineHtml: '這是趣味模擬測驗 😄 並非正式證照。<br>圖片和結果只會在這台裝置上產生。',
+      toastCopied: '已複製連結！貼給朋友分享看看吧 🐾',
+      toastCopyManualPrefix: '請複製這個連結分享：',
+      toastSaved: '已儲存執照圖片！🐾',
+      toastSaveFail: '圖片儲存失敗 😢',
+      shareTextTpl: '🐶 我在「你夠格和狗狗一起生活嗎？」狗狗飼養執照測驗拿到 {score} 分，結果是{result}！你可以拿幾分？🐾',
+      sharePass: '合格',
+      shareFail: '差一點',
+      filePrefix: '狗狗飼養執照_',
+      fileFallback: '見習狗奴',
+      canvSub: '狗狗飼養執照測驗 · 實戰模擬測驗',
+      canvNameLabel: '姓 名',
+      canvLine1: '茲證明上列人士於狗狗飼養執照模擬測驗中取得',
+      canvSmallPass: '，成績合格。',
+      canvSmallFail: '，未達70分合格標準。',
+      canvLine3Pass: '特頒此證，以資證明。',
+      canvLine3Fail: '下次一定沒問題，加油！',
+      canvSummaryTpl: '得分 {score} / 100  ·  答對 {correct} / 10',
+      canvFooter: '你夠格和狗狗一起生活嗎？ · 狗狗飼養執照模擬測驗',
+      grades: [
+        { emoji: '🏆', label: '1級專業狗奴', desc: '完美！這樣狗狗一定會先信任你、跟著你走。' },
+        { emoji: '🐾', label: '合格 · 認真的飼主', desc: '基本功很扎實。只要複習答錯的題目，很快就能拿滿分！' },
+        { emoji: '🐣', label: '還需要多讀一點', desc: '離70分只差一點點。再讀一次解析，挑戰一次吧！' },
+        { emoji: '🚨', label: '需要補考！', desc: '想和狗狗一起生活，還需要多讀一點書。讀完解析再來挑戰！' }
       ],
-      answer: 2,
-      explain: '목줄에 묶이면 도망치거나 거리를 조절할 수 없어요. 그래서 평소보다 작은 자극에도 "위협받았다"고 느껴 짖거나 달려들기 쉬워요. 도망칠 수 없는 상황에서 짖는 건 공격이 아니라 두려움의 표현일 때가 많아요.',
-      key: '목줄 반응은 "움직이지 못해 더 위협을 느끼는 것"!'
-    },
-    {
-      tag: '안전',
-      short: '여름철 차 안 방치',
-      q: '한여름, 산책하다 잠깐 편의점에 들러야 해요. 강아지를 차 안에 두고 갈 때 가장 안전한 방법은?',
-      options: [
-        '창문을 조금 열고 5분만 다녀온다',
-        '그늘에 세우고 창문을 조금 열어 둔다',
-        '털이 짧은 강아지는 괜찮으니 그냥 둔다',
-        '차 안에는 잠깐도 혼자 두지 않는다'
-      ],
-      answer: 3,
-      explain: '주차된 차 안은 몇 분 만에 사우나처럼 뜨거워져요. 강아지는 사람처럼 땀으로 열을 잘 못 빼서 짧은 시간에도 열사병·급사로 이어질 수 있어요. 그늘이나 살짝 연 창문으로는 해결되지 않아요.',
-      key: '여름철 주차된 차 안에는 잠깐도 혼자 두지 않기!'
-    },
-    {
-      tag: '성장',
-      short: '사회화 골든타임',
-      q: '어린 강아지가 새로운 사람·소리·환경을 무서워하지 않고 익숙해지기 좋은 "사회화 시기"는 언제일까요?',
-      options: [
-        '생후 1~2주',
-        '생후 3~12주, 첫 3~4개월 무렵',
-        '생후 6개월~1살',
-        '생후 1~2살'
-      ],
-      answer: 1,
-      explain: '생후 첫 몇 달은 뇌가 바깥 자극을 "괜찮은 것"으로 받아들이는 골든타임이에요. 이때 좋은 경험을 쌓으면 커서도 낯선 상황을 덜 무서워해요. 보통 생후 8주쯤 새 가족을 만나니 첫 한두 달이 특히 중요해요.',
-      key: '사회화 골든타임은 생후 3~12주(첫 3~4개월)!'
-    },
-    {
-      tag: '훈련',
-      short: '점프 버릇 교정 이유',
-      q: '강아지가 반가울 때 사람에게 점프하는 버릇. 어릴 때부터 고쳐야 하는 이유로 가장 맞는 것은?',
-      options: [
-        '점프는 반가움의 인사니까 그대로 둔다',
-        '작은 강아지는 옷을 찢거나 사람을 놀라게 못 하니 그대로 둔다',
-        '사람을 놀라게 하거나 넘어지게 하는 등 다치게 할 수 있어서',
-        '점프하는 강아지가 더 위엄 있어 보여서'
-      ],
-      answer: 2,
-      explain: '점프는 "반가워요"라는 뜻이지만, 어린이·어르신·낯선 사람은 놀라 넘어질 수 있고 옷이 찢기기도 해요. 크기와 상관없이 어릴 때부터 "사람을 만나면 앉아서 인사"를 가르쳐요.',
-      key: '점프는 사람을 놀라게 하거나 다치게 할 수 있어서 꼭 고치기!'
-    },
-    {
-      tag: '건강',
-      short: '치명적인 음식',
-      q: '다음 중 강아지에게 절대 주면 안 되는 음식 조합은?',
-      options: [
-        '삶은 닭가슴살',
-        '찐 당근',
-        '초콜릿과 포도',
-        '데친 오이'
-      ],
-      answer: 2,
-      explain: '초콜릿의 테오브로민은 심장·신경에 치명적이고, 포도·건포도는 신장 손상을 일으켜요. 양파·마늘·자일리톨(껌, 무설탕 간식)도 위험하니 냉장고에 있어도 절대 금지예요!',
-      key: '초콜릿·포도·양파·마늘·자일리톨은 절대 금지!'
-    },
-    {
-      tag: '행동',
-      short: '카밍시그널 찾기',
-      q: '낯선 개나 사람이 부담스러울 때 강아지가 보내는 "진정 신호(카밍 시그널)"가 아닌 것은?',
-      options: [
-        '하품을 한다',
-        '입술을 짧게 날름 핥는다',
-        '고개를 돌리거나 눈을 피한다',
-        '상대 눈을 똑바로 노려본다'
-      ],
-      answer: 3,
-      explain: '하품·입술 핥기·고개 돌리기는 "지금 좀 불편해요, 다툴 생각 없어요"라고 말하는 작은 신호예요. 반대로 눈을 똑바로 노려보는 건 긴장·경고 신호이니, 이런 신호가 보이면 멈추고 거리를 줘요.',
-      key: '하품·입술 핥기·고개 돌리기 = 진정 신호, 눈 노려보기 = 경고!'
-    },
-    {
-      tag: '생활',
-      short: '배변·혼자 있기 원칙',
-      q: '배변 교육과 혼자 있기 연습에 대한 설명으로 올바른 것은?',
-      options: [
-        '바닥에 실수가 있으면 그 자리에서 꼭 혼내야 한다',
-        '배변 성공 직후 바로 칭찬·간식, 혼자 있기 연습은 1초처럼 짧은 시간부터 조금씩 늘린다',
-        '외출 전에 1시간 산책으로 에너지를 잔뜩 빼 가면 좋다',
-        '문을 박살낼 때까지 울게 두고 나가야 빨리 적응한다'
-      ],
-      answer: 1,
-      explain: '배변 실수를 혼내면 "사람이 볼 때만 참는 법"을 배우기 쉬워요. 성공한 바로 그 순간(1~2초 안)에 칭찬·간식을 주세요. 분리불안은 출발 전 신호를 보이지 말고, 1초처럼 성공이 보장되는 짧은 시간부터 천천히 늘려요.',
-      key: '배변 성공은 직후 칭찬, 혼자 있기는 1초부터 조금씩!'
+      questions: [
+        {
+          tag: '訓練',
+          short: '獎勵時機',
+          q: '狗狗做到了「坐下」等你希望的行為。稱讚或零食應該什麼時候給呢？',
+          options: [
+            '30 秒到 2 分鐘之間慢慢給',
+            '剛好 5 分鐘後',
+            '最多 2 秒內，立刻給',
+            '時間不重要，心情好時再給就好'
+          ],
+          answer: 2,
+          explain: '狗狗只會把「行為 → 獎勵」用非常短的時間連結起來。超過 2 秒，牠就搞不清楚自己為什麼被稱讚，訓練效果會大打折扣。',
+          key: '稱讚和獎勵要在行為後 2 秒內！'
+        },
+        {
+          tag: '散步',
+          short: '小朋友跑過來時',
+          q: '你鬆開牽繩散步時，看到遠方有小朋友跑過來。該怎麼做？',
+          options: [
+            '我們家狗狗不會咬人，所以不用管',
+            '狗狗服從訓練做得很好，所以不用管',
+            '先大聲叫小朋友停下來',
+            '立刻繫上牽繩'
+          ],
+          answer: 3,
+          explain: '小朋友突然跑過來的樣子，可能會激起狗狗追逐、玩耍的本能。不管狗狗訓練得多好，立刻繫上牽繩才是防止意外最好的做法。',
+          key: '小朋友跑過來時，立刻繫上牽繩！'
+        },
+        {
+          tag: '散步',
+          short: '對方抱著狗狗過來時',
+          q: '散步時，遠方有個人抱著自己的狗狗走過來。你該怎麼做？',
+          options: [
+            '我也把自己的狗狗抱起來走過去',
+            '叫回自己的狗狗、繫上牽繩，不讓牠去聞對方或撲上去，安靜走過去',
+            '我們家狗狗很乖，叫對方把狗狗放下來',
+            '讓自己的狗狗過去和對方的狗狗打招呼'
+          ],
+          answer: 1,
+          explain: '對方抱著狗狗，代表「我們家狗狗現在不舒服」的訊號。叫回自己的狗狗、繫上牽繩，不讓牠聞對方或跳上身，安靜地從旁邊走過，這才是禮貌。',
+          key: '對方抱著狗狗時，自己也要繫好牽繩靜靜走過！'
+        },
+        {
+          tag: '散步',
+          short: '牽繩散步時的反應',
+          q: '明明是同一隻狗狗，卻只有在繫牽繩散步時特別容易對其他狗狗吠叫、撲衝。為什麼呢？',
+          options: [
+            '因為害怕牽繩',
+            '因為把牽繩誤認成同伴狗狗',
+            '因為牽繩讓牠無法自由移動或閃避，更容易感到威脅',
+            '因為有種病，繫上牽繩就會變得有攻擊性'
+          ],
+          answer: 2,
+          explain: '被牽繩綁住時，狗狗無法逃走、也無法調整距離。所以遇到比平常更小的刺激，也會覺得「被威脅」，更容易吠叫或撲衝。在無法逃走的狀況下吠叫，很多時候不是攻擊，而是害怕的表現。',
+          key: '牽繩反應＝「動不了，所以更覺得受威脅」！'
+        },
+        {
+          tag: '安全',
+          short: '夏天車內獨留',
+          q: '盛夏散步途中，你得進超商一下子。把狗狗留在車上時，最安全的做法是？',
+          options: [
+            '車窗開一點，只離開 5 分鐘',
+            '停在陰影處，車窗開一點',
+            '短毛的狗狗沒關係，放著就好',
+            '就算一下子，也絕不把狗狗單獨留在車裡'
+          ],
+          answer: 3,
+          explain: '停著的車內，幾分鐘就會像三溫暖一樣悶熱。狗狗不像人類能靠流汗好好散熱，短時間也可能導致中暑甚至猝死。停在陰影處或開一點窗都不能解決。',
+          key: '夏天停車時，就算一下子也別讓狗狗單獨留在車內！'
+        },
+        {
+          tag: '成長',
+          short: '社會化黃金期',
+          q: '幼犬最不怕生、能自然習慣新的人、聲音和環境的「社會化時期」是什麼時候？',
+          options: [
+            '出生後 1～2 週',
+            '出生後 3～12 週，也就是前 3～4 個月',
+            '出生後 6 個月～1 歲',
+            '出生後 1～2 歲'
+          ],
+          answer: 1,
+          explain: '出生後的頭幾個月，是狗狗大腦把外界刺激當成「沒問題」的黃金期。這時候累積好的經驗，長大後遇到不熟悉的情況也比較不怕。狗狗通常在出生 8 週左右來到新家，所以頭一兩個月特別重要。',
+          key: '社會化黃金期是出生後 3～12 週（前 3～4 個月）！'
+        },
+        {
+          tag: '訓練',
+          short: '為什麼要改撲人',
+          q: '狗狗一開心就愛往人身上撲。最適合從小改掉這個習慣的理由是什麼？',
+          options: [
+            '撲人是開心想打招呼，所以不用管',
+            '小型犬不會扯破衣服也不會嚇到人，所以不用管',
+            '可能嚇到人、害人跌倒受傷',
+            '會撲人的狗狗看起來比較有威嚴'
+          ],
+          answer: 2,
+          explain: '撲人代表「好開心見到你」，但小朋友、長輩或陌生人可能因此嚇到跌倒，衣服也會被扯破。不管體型大小，都要從小教牠「看到人就坐下打招呼」。',
+          key: '撲人會嚇到人、也可能弄傷人，一定要從小改掉！'
+        },
+        {
+          tag: '健康',
+          short: '危險食物',
+          q: '下列哪一組食物絕對不能給狗狗吃？',
+          options: [
+            '水煮雞胸肉',
+            '蒸紅蘿蔔',
+            '巧克力和葡萄',
+            '燙過的黃瓜'
+          ],
+          answer: 2,
+          explain: '巧克力裡的可可鹼對心臟和神經有致命毒性，葡萄和葡萄乾會造成腎臟損傷。洋蔥、大蒜、木糖醇（口香糖、無糖零食）也很危險，就算放在冰箱裡也絕對不能給！',
+          key: '巧克力、葡萄、洋蔥、大蒜、木糖醇絕對禁止！'
+        },
+        {
+          tag: '行為',
+          short: '安定訊號',
+          q: '狗狗遇到陌生的狗或人感到不自在時，會發出「安定訊號（calming signals）」。下列哪一項不是？',
+          options: [
+            '打哈欠',
+            '短短地舔一下嘴唇',
+            '把頭轉開或避開視線',
+            '直直盯著對方的眼睛'
+          ],
+          answer: 3,
+          explain: '打哈欠、舔嘴唇、轉頭避開視線，都是狗狗在說「我現在有點不舒服，但不想吵架」的小訊號。相反地，直直盯著對方眼睛是緊張、警告的訊號，看到就要停下來、給牠空間。',
+          key: '打哈欠、舔嘴唇、轉頭＝安定訊號；瞪眼＝警告！'
+        },
+        {
+          tag: '生活',
+          short: '如廁與獨處原則',
+          q: '關於如廁訓練和練習獨處，下列哪個說法正確？',
+          options: [
+            '地板上有失誤，就要當場好好罵一頓',
+            '如廁成功後立刻稱讚、給零食；練習獨處要從 1 秒這種短時間開始，慢慢加長',
+            '出門前先散步 1 小時把精力消耗光比較好',
+            '讓牠哭到把門抓壞再出門，才會比較快適應'
+          ],
+          answer: 1,
+          explain: '如廁失誤被罵，狗狗容易學成「有人看著的時候才憋住」。在成功的當下（1～2 秒內）就稱讚、給零食。面對分離焦慮，出門前不要做出門的預告動作，從 1 秒這種一定能成功的短時間開始慢慢拉長。',
+          key: '如廁成功要立刻稱讚；獨處練習從 1 秒開始慢慢加長！'
+        }
+      ]
     }
-  ];
+  };
 
+  /* =========================================================
+     공통 도우미
+     ========================================================= */
   var $ = function(id){ return document.getElementById(id); };
+  var currentLang = 'ko';
+  var T = I18N.ko;
+  var QUESTIONS = T.questions;
+
+  function tpl(str, map){
+    return String(str).replace(/\{(\w+)\}/g, function(m, k){
+      return (map && map[k] != null) ? String(map[k]) : m;
+    });
+  }
+
+  function getSavedLang(){
+    try{
+      var v = localStorage.getItem(LANG_KEY);
+      if(v && I18N[v]) return v;
+    }catch(e){}
+    return 'ko';
+  }
+
+  function saveLang(code){
+    try{ localStorage.setItem(LANG_KEY, code); }catch(e){}
+  }
 
   var screens = {
     start: $('screen-start'),
@@ -718,12 +1656,12 @@ ul{ margin:0; padding:0; list-style:none; }
     correct: 0,
     passed: false,
     certNo: '',
-    dateText: '',
+    dateObj: null,
     rawName: ''
   };
 
-  function showScreen(name){
-    Object.keys(screens).forEach(function(k){ screens[k].hidden = (k !== name); });
+  function showScreen(screenName){
+    Object.keys(screens).forEach(function(k){ screens[k].hidden = (k !== screenName); });
     window.scrollTo(0, 0);
   }
 
@@ -740,20 +1678,86 @@ ul{ margin:0; padding:0; list-style:none; }
 
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
 
-  /* ---------- 시작 ---------- */
+  function formatDate(d){
+    d = d || new Date();
+    try{
+      return new Intl.DateTimeFormat(T.dateLocale, { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+    }catch(e){
+      if(currentLang === 'en'){
+        var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+      }
+      if(currentLang === 'ko'){ return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+      return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    }
+  }
+
+  /* =========================================================
+     언어 적용
+     ========================================================= */
+  function applyLang(code, opts){
+    if(!I18N[code]) code = 'ko';
+    currentLang = code;
+    T = I18N[code];
+    QUESTIONS = T.questions;
+
+    document.documentElement.lang = T.htmlLang;
+    document.title = T.docTitle;
+    var md = document.querySelector('meta[name="description"]');
+    if(md){ md.setAttribute('content', T.metaDesc); }
+    if($('lang-switch')){ $('lang-switch').setAttribute('aria-label', T.langLabel); }
+    if($('screen-start')){ $('screen-start').setAttribute('aria-label', T.startAria); }
+    if($('screen-quiz')){ $('screen-quiz').setAttribute('aria-label', T.quizAria); }
+    if($('screen-result')){ $('screen-result').setAttribute('aria-label', T.resultAria); }
+    if($('res-links')){ $('res-links').setAttribute('aria-label', T.rlAsideAria); }
+    if($('progress')){ $('progress').setAttribute('aria-label', T.progressAria); }
+    if($('options')){ $('options').setAttribute('aria-label', T.optionsAria); }
+    if($('shop-card')){ $('shop-card').setAttribute('aria-label', T.shopAria); }
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if(T[k] != null){ el.textContent = T[k]; }
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-html');
+      if(T[k] != null){ el.innerHTML = T[k]; }
+    });
+    $('input-name').placeholder = T.namePlaceholder;
+
+    document.querySelectorAll('.lang-btn').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === code ? 'true' : 'false');
+    });
+
+    if(opts && opts.save){
+      saveLang(code);
+      track('language_change', { language: code });
+    }
+
+    /* 현재 보고 있는 화면도 새 언어로 다시 그리기 */
+    if(!screens.result.hidden){
+      renderResultScreen();
+    }else if(!screens.quiz.hidden){
+      refreshQuizLanguage();
+    }
+  }
+
+  /* =========================================================
+     시작
+     ========================================================= */
   function startQuiz(){
     var raw = ($('input-name').value || '').replace(/\s+/g, ' ').trim();
     if(raw.length > 14){ raw = raw.slice(0, 14); }
     state.rawName = raw;
-    state.name = raw || '예비 멍집사';
+    state.name = raw || T.defaultName;
     state.idx = 0;
     state.answers = [];
     state.locked = false;
     state.score = 0;
     state.correct = 0;
     state.passed = false;
-    track('quiz_start', { name_entered: raw ? true : false });
-    renderQuestion();
+    state.dateObj = null;
+    track('quiz_start', { name_entered: raw ? true : false, language: currentLang });
+    renderQuestion(false);
     showScreen('quiz');
   }
 
@@ -762,18 +1766,24 @@ ul{ margin:0; padding:0; list-style:none; }
     if(ev.key === 'Enter'){ ev.preventDefault(); $('btn-start').click(); }
   });
 
-  /* ---------- 문제 ---------- */
-  function renderQuestion(){
+  /* =========================================================
+     문제
+     ========================================================= */
+  function renderQuestion(keepAnswer){
     var q = QUESTIONS[state.idx];
-    state.locked = false;
+    var hadAnswer = keepAnswer && state.answers[state.idx] != null;
+    var L = T.letters;
+    if(!hadAnswer){ state.locked = false; }
 
-    $('q-count').innerHTML = '문제 <b>' + (state.idx + 1) + '</b> / ' + TOTAL;
+    $('q-count').innerHTML = tpl(T.qCountTpl, { n: state.idx + 1 });
     $('q-tag').textContent = '#' + q.tag;
     var pct = Math.round((state.idx + 1) / TOTAL * 100);
     $('progress-fill').style.width = pct + '%';
     var bar = $('progress');
+    bar.setAttribute('aria-valuemin', '1');
+    bar.setAttribute('aria-valuemax', '10');
     bar.setAttribute('aria-valuenow', String(state.idx + 1));
-    bar.setAttribute('aria-valuetext', TOTAL + '문제 중 ' + (state.idx + 1) + '번째');
+    bar.setAttribute('aria-valuetext', tpl(T.progressValueTpl, { n: state.idx + 1 }));
 
     $('q-num').textContent = 'Q' + (state.idx + 1);
     $('q-text').textContent = q.q;
@@ -785,7 +1795,8 @@ ul{ margin:0; padding:0; list-style:none; }
       b.type = 'button';
       b.className = 'opt';
       b.setAttribute('data-i', String(i));
-      b.innerHTML = '<span class="opt-key">' + LETTERS[i] + '</span><span class="opt-text"></span><span class="opt-mark" aria-hidden="true"></span>';
+      b.innerHTML = '<span class="opt-key"></span><span class="opt-text"></span><span class="opt-mark" aria-hidden="true"></span>';
+      b.querySelector('.opt-key').textContent = L[i];
       b.querySelector('.opt-text').textContent = text;
       b.addEventListener('click', function(){ choose(i); });
       box.appendChild(b);
@@ -798,32 +1809,52 @@ ul{ margin:0; padding:0; list-style:none; }
 
     var nx = $('btn-next');
     nx.hidden = true;
-    nx.textContent = (state.idx === TOTAL - 1) ? '결과 보기 🐾' : '다음 문제 →';
+    nx.textContent = (state.idx === TOTAL - 1) ? T.btnResult : T.btnNext;
 
-    var card = $('q-card');
-    card.classList.remove('q-in');
-    void card.offsetWidth;
-    card.classList.add('q-in');
+    if(!keepAnswer){
+      var card = $('q-card');
+      card.classList.remove('q-in');
+      void card.offsetWidth;
+      card.classList.add('q-in');
+    }
 
-    announce('문제 ' + (state.idx + 1) + '번. ' + q.q);
+    if(hadAnswer){
+      state.locked = true;
+      showAnswerState(state.answers[state.idx], true);
+    }else{
+      announce(T.announceQPrefix + (state.idx + 1) + T.announceQSuffix + q.q);
+    }
+  }
+
+  function refreshQuizLanguage(){
+    var wasLocked = state.locked;
+    renderQuestion(wasLocked);
   }
 
   function choose(i){
     if(state.locked) return;
     state.locked = true;
-    var q = QUESTIONS[state.idx];
     state.answers[state.idx] = i;
+    showAnswerState(i, false);
+  }
+
+  function showAnswerState(i, silent){
+    var q = QUESTIONS[state.idx];
     var isRight = (i === q.answer);
+    var L = T.letters;
 
     var opts = Array.prototype.slice.call(document.querySelectorAll('#options .opt'));
     opts.forEach(function(b, j){
       b.disabled = true;
+      b.classList.remove('correct', 'wrong', 'dim');
+      var mark = b.querySelector('.opt-mark');
+      mark.textContent = '';
       if(j === q.answer){
         b.classList.add('correct');
-        b.querySelector('.opt-mark').textContent = '✓';
+        mark.textContent = '✓';
       }else if(j === i){
         b.classList.add('wrong');
-        b.querySelector('.opt-mark').textContent = '✗';
+        mark.textContent = '✗';
       }else{
         b.classList.add('dim');
       }
@@ -832,42 +1863,43 @@ ul{ margin:0; padding:0; list-style:none; }
     var ex = $('explain');
     ex.hidden = false;
     ex.className = 'explain ' + (isRight ? 'ok' : 'no');
-    $('explain-badge').textContent = isRight ? '정답이에요! 🎉' : '아쉬워요! 😢';
+    $('explain-badge').textContent = isRight ? T.explainRight : T.explainWrong;
     var ansPill = $('explain-answer');
     if(isRight){ ansPill.hidden = true; }
-    else { ansPill.hidden = false; ansPill.textContent = '정답 ' + LETTERS[q.answer]; }
+    else { ansPill.hidden = false; ansPill.textContent = T.answerPillPrefix + L[q.answer]; }
     $('explain-text').textContent = q.explain;
 
     var nx = $('btn-next');
     nx.hidden = false;
-    announce(isRight ? '정답입니다.' : ('아쉽습니다. 정답은 ' + LETTERS[q.answer] + '번입니다.'));
-    setTimeout(function(){
-      try{ nx.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }catch(e){}
-    }, 80);
+    nx.textContent = (state.idx === TOTAL - 1) ? T.btnResult : T.btnNext;
+
+    if(!silent){
+      announce(isRight ? T.announceRight : (T.announceWrongPrefix + L[q.answer] + T.announceWrongSuffix));
+      setTimeout(function(){
+        try{ nx.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }catch(e){}
+      }, 80);
+    }
   }
 
   $('btn-next').addEventListener('click', function(){
     if(state.idx < TOTAL - 1){
       state.idx += 1;
-      renderQuestion();
+      renderQuestion(false);
       window.scrollTo(0, 0);
     }else{
       finish();
     }
   });
 
-  /* ---------- 결과 ---------- */
+  /* =========================================================
+     결과
+     ========================================================= */
   function gradeFor(score){
-    if(score === 100){
-      return { emoji: '🏆', label: '1급 프로 멍집사', cls: 'g1', desc: '완벽해요! 이 정도면 강아지가 먼저 믿고 따르겠는데요?' };
-    }
-    if(score >= PASS_SCORE){
-      return { emoji: '🐾', label: '합격 · 성실한 반려인', cls: 'g2', desc: '기본기가 탄탄해요. 틀린 문제만 복습하면 백점도 금방이에요!' };
-    }
-    if(score >= 50){
-      return { emoji: '🐣', label: '조금 더 공부가 필요해요', cls: 'g3', desc: '70점까지 조금 아쉬워요. 해설을 다시 읽고 한 번 더 도전해 봐요!' };
-    }
-    return { emoji: '🚨', label: '면허 재시험 요망!', cls: 'g4', desc: '앗, 강아지와 함께 살려면 공부가 조금 더 필요해요. 해설을 읽고 재도전!' };
+    var g = T.grades;
+    if(score === 100){ return { emoji: g[0].emoji, label: g[0].label, cls: 'g1', desc: g[0].desc }; }
+    if(score >= PASS_SCORE){ return { emoji: g[1].emoji, label: g[1].label, cls: 'g2', desc: g[1].desc }; }
+    if(score >= 50){ return { emoji: g[2].emoji, label: g[2].label, cls: 'g3', desc: g[2].desc }; }
+    return { emoji: g[3].emoji, label: g[3].label, cls: 'g4', desc: g[3].desc };
   }
 
   function finish(){
@@ -876,57 +1908,68 @@ ul{ margin:0; padding:0; list-style:none; }
       if(state.answers[i] === q.answer){ correct += 1; }
     });
     var score = correct * 10;
-    var passed = score >= PASS_SCORE;
-    var grade = gradeFor(score);
-
     state.correct = correct;
     state.score = score;
-    state.passed = passed;
+    state.passed = score >= PASS_SCORE;
 
     var now = new Date();
-    var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
-    state.dateText = y + '년 ' + m + '월 ' + d + '일';
-    state.certNo = 'DL-' + y + pad2(m) + pad2(d) + '-' + String(Math.floor(1000 + Math.random() * 9000));
+    state.dateObj = now;
+    state.certNo = 'DL-' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) + '-' + String(Math.floor(1000 + Math.random() * 9000));
 
-    $('res-name').textContent = state.name;
-    $('res-title').textContent = passed ? (score === 100 ? '완벽한 합격이에요! 🏆' : '합격이에요! 🎉') : '아쉽지만 불합격이에요 🥺';
-    $('res-sub').textContent = score + '점 · 10문항 중 ' + correct + '개 정답';
+    renderResultScreen();
+
+    var stamp = $('cert-stamp');
+    stamp.style.animation = 'none';
+    void stamp.offsetWidth;
+    stamp.style.animation = '';
+
+    showScreen('result');
+    track('quiz_complete', { score: state.score, passed: state.passed, correct: state.correct, total: TOTAL, language: currentLang });
+  }
+
+  function renderResultScreen(){
+    var score = state.score, correct = state.correct, passed = state.passed;
+    var grade = gradeFor(score);
+
+    var kicker = $('res-kicker');
+    kicker.innerHTML = '';
+    kicker.appendChild(document.createTextNode(T.resKickerPrefix));
+    var nameSpan = document.createElement('span');
+    nameSpan.id = 'res-name';
+    nameSpan.textContent = state.name;
+    kicker.appendChild(nameSpan);
+    kicker.appendChild(document.createTextNode(T.resKickerSuffix));
+
+    $('res-title').textContent = score === 100 ? T.resTitlePerfect : (passed ? T.resTitlePass : T.resTitleFail);
+    $('res-sub').textContent = tpl(T.resSubTpl, { score: score, correct: correct });
 
     var nameEl = $('cert-name');
     nameEl.textContent = state.name;
-    nameEl.className = 'cert-name' + (state.name.length > 8 ? ' long' : '');
+    nameEl.className = 'cert-name' + (state.name.length > (currentLang === 'en' ? 12 : 8) ? ' long' : '');
 
-    $('cert-sentence').innerHTML = '';
-    var sent1 = document.createTextNode(passed
-      ? '위 사람은 반려견 양육 면허시험 모의고사에서 '
-      : '위 사람은 반려견 양육 면허시험 모의고사에서 ');
-    $('cert-sentence').appendChild(sent1);
+    var sent = $('cert-sentence');
+    sent.innerHTML = '';
+    sent.appendChild(document.createTextNode(T.certSentencePrefix));
     var b = document.createElement('b');
-    b.textContent = score + '점';
-    $('cert-sentence').appendChild(b);
-    $('cert-sentence').appendChild(document.createTextNode(passed
-      ? '을 취득하여 합격하였으므로 이 증서를 드립니다.'
-      : '을 취득하였으나 70점에 이르지 못하였습니다. 다음 도전을 응원합니다!'));
+    b.textContent = tpl(T.certScoreWord, { score: score });
+    sent.appendChild(b);
+    sent.appendChild(document.createTextNode(passed ? T.certSentencePass : T.certSentenceFail));
 
     var gradeEl = $('cert-grade');
     gradeEl.className = 'cert-grade ' + grade.cls;
     gradeEl.textContent = grade.emoji + ' ' + grade.label;
 
-    $('cert-score').textContent = score + ' / 100점';
-    $('cert-correct').textContent = correct + ' / 10문항';
-    $('cert-date').textContent = state.dateText;
-    $('cert-no').textContent = '제 ' + state.certNo + ' 호';
+    $('cert-score').textContent = tpl(T.certScoreTpl, { score: score });
+    $('cert-correct').textContent = tpl(T.certCorrectTpl, { correct: correct });
+    $('cert-date').textContent = formatDate(state.dateObj);
+    $('cert-no').textContent = tpl(T.certNoTpl, { no: state.certNo });
 
     var stamp = $('cert-stamp');
     stamp.className = 'cert-stamp' + (passed ? '' : ' fail');
-    stamp.textContent = passed ? '합격' : '불합격';
-    stamp.style.animation = 'none';
-    void stamp.offsetWidth;
-    stamp.style.animation = '';
+    stamp.textContent = passed ? T.stampPass : T.stampFail;
 
+    $('wrong-title-text').textContent = T.wrongTitle;
     renderWrongList(passed);
-    showScreen('result');
-    track('quiz_complete', { score: score, passed: passed, correct: correct, total: TOTAL });
   }
 
   function renderWrongList(passed){
@@ -934,15 +1977,14 @@ ul{ margin:0; padding:0; list-style:none; }
     QUESTIONS.forEach(function(q, i){
       if(state.answers[i] !== q.answer){ wrong.push(i); }
     });
-    $('wrong-count').textContent = wrong.length + '개';
+    var L = T.letters;
+    $('wrong-count').textContent = tpl(T.wrongCountTpl, { n: wrong.length });
     var listEl = $('wrong-list');
     listEl.innerHTML = '';
     if(wrong.length === 0){
       var li0 = document.createElement('li');
       li0.className = 'all-right';
-      li0.textContent = passed
-        ? '🎉 틀린 문제가 없어요! 완벽한 멍집사네요.'
-        : '🎉 틀린 문제가 없어요!';
+      li0.textContent = T.allRight;
       listEl.appendChild(li0);
       return;
     }
@@ -955,8 +1997,8 @@ ul{ margin:0; padding:0; list-style:none; }
         '<div class="wl-ans"><span class="my"></span> → <span class="right"></span></div>' +
         '<div class="wl-key"></div>';
       li.querySelector('.wl-topic').textContent = q.short;
-      li.querySelector('.my').textContent = '내 답 ' + LETTERS[my] + ' ' + q.options[my];
-      li.querySelector('.right').textContent = '정답 ' + LETTERS[q.answer] + ' ' + q.options[q.answer];
+      li.querySelector('.my').textContent = T.yourAnswerPrefix + L[my] + ' ' + q.options[my];
+      li.querySelector('.right').textContent = T.rightAnswerPrefix + L[q.answer] + ' ' + q.options[q.answer];
       li.querySelector('.wl-key').textContent = '💡 ' + q.key;
       listEl.appendChild(li);
     });
@@ -968,17 +2010,21 @@ ul{ margin:0; padding:0; list-style:none; }
     $('btn-start').focus();
   });
 
-  /* ---------- 토스트 ---------- */
+  /* =========================================================
+     토스트
+     ========================================================= */
   var toastTimer = null;
   function toast(msg){
-    var t = $('toast');
-    t.textContent = msg;
-    t.classList.add('show');
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2400);
   }
 
-  /* ---------- 링크 복사 · 공유 ---------- */
+  /* =========================================================
+     링크 복사 · 공유
+     ========================================================= */
   function legacyCopy(str){
     try{
       var ta = document.createElement('textarea');
@@ -1000,10 +2046,10 @@ ul{ margin:0; padding:0; list-style:none; }
     var full = text + '\n' + SHARE_URL;
     function done(){
       track('share_click', { method: 'clipboard', score: state.score });
-      toast('링크를 복사했어요! 친구에게 붙여넣어 보내 보세요 🐾');
+      toast(T.toastCopied);
     }
     function fail(){
-      toast('이 링크를 복사해 공유해 보세요: ' + SHARE_URL);
+      toast(T.toastCopyManualPrefix + SHARE_URL);
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(full).then(done).catch(function(){
@@ -1018,10 +2064,10 @@ ul{ margin:0; padding:0; list-style:none; }
 
   $('btn-share').addEventListener('click', function(){
     var score = state.score;
-    var text = '🐶 반려견 면허시험 「개랑 같이 살 자격 돼?」에서 ' + score + '점으로 ' + (state.passed ? '합격' : '도전') + '했어요! 너는 몇 점 나올까? 🐾';
+    var text = tpl(T.shareTextTpl, { score: score, result: state.passed ? T.sharePass : T.shareFail });
     var isTouch = (navigator.maxTouchPoints || 0) > 0;
     if(navigator.share && isTouch){
-      navigator.share({ title: '반려견 면허시험 — 개랑 같이 살 자격 돼?', text: text, url: SHARE_URL })
+      navigator.share({ title: T.docTitle, text: text, url: SHARE_URL })
         .then(function(){ track('share_click', { method: 'native', score: score }); })
         .catch(function(err){
           if(err && err.name === 'AbortError'){ return; }
@@ -1039,7 +2085,9 @@ ul{ margin:0; padding:0; list-style:none; }
     });
   });
 
-  /* ---------- 면허증 이미지 (Canvas PNG) ---------- */
+  /* =========================================================
+     면허증 이미지 (Canvas PNG)
+     ========================================================= */
   var dogImgPromise = null;
   function getDogImage(){
     if(!dogImgPromise){
@@ -1081,6 +2129,37 @@ ul{ margin:0; padding:0; list-style:none; }
     ctx.textAlign = 'center';
   }
 
+  function fontStack(lang){
+    var emoji = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji"';
+    if(lang === 'ja'){
+      var ja = '"Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", "IPAGothic", sans-serif';
+      var jaRound = '"Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", "IPAGothic", sans-serif';
+      return { body: ja, jua: jaRound, juaEmoji: jaRound.replace(/sans-serif$/, emoji + ', sans-serif'), title: ja, titleWeight: '800 ', juaWeight: '700 ' };
+    }
+    if(lang === 'zh'){
+      var zh = '"PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", "WenQuanYi Zen Hei", sans-serif';
+      return { body: zh, jua: zh, juaEmoji: zh.replace(/sans-serif$/, emoji + ', sans-serif'), title: zh, titleWeight: '800 ', juaWeight: '700 ' };
+    }
+    if(lang === 'en'){
+      var enBody = '"Apple SD Gothic Neo", "Helvetica Neue", Arial, "Noto Sans", sans-serif';
+      return { body: enBody, jua: 'Jua, ' + enBody, juaEmoji: 'Jua, ' + emoji + ', ' + enBody, title: '"Black Han Sans", Jua, ' + enBody, titleWeight: '400 ', juaWeight: '400 ' };
+    }
+    var koBody = 'Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
+    return { body: koBody, jua: 'Jua, ' + koBody, juaEmoji: 'Jua, ' + emoji + ', ' + koBody, title: '"Black Han Sans", Jua, sans-serif', titleWeight: '400 ', juaWeight: '400 ' };
+  }
+
+  /* 글자가 넘치면 크기를 줄여 maxW 안에 맞춘다 */
+  function fitFont(ctx, text, family, weight, size, maxW, minSize){
+    var s = size;
+    while(s > minSize){
+      ctx.font = weight + s + 'px ' + family;
+      if(ctx.measureText(text).width <= maxW){ break; }
+      s -= 2;
+    }
+    ctx.font = weight + s + 'px ' + family;
+    return s;
+  }
+
   var GRADE_PILL = {
     g1: { bg: '#FFF3CC', border: '#EBC465', text: '#8A6420' },
     g2: { bg: '#E6F5EC', border: '#A9D9BE', text: '#2F7C5B' },
@@ -1097,8 +2176,11 @@ ul{ margin:0; padding:0; list-style:none; }
         fontLoads.push(document.fonts.load('92px "Black Han Sans"'));
       }
     }catch(e){}
+    var lang = currentLang;
+    var L = I18N[lang];
     return Promise.all([getDogImage(), fontsReady, Promise.all(fontLoads)]).then(function(res){
       var dog = res[0];
+      var st = fontStack(lang);
       var W = 1080, H = 1350;
       var canvas = document.createElement('canvas');
       canvas.width = W; canvas.height = H;
@@ -1108,12 +2190,6 @@ ul{ margin:0; padding:0; list-style:none; }
       var pill = GRADE_PILL[grade.cls] || GRADE_PILL.g2;
       var stampColor = passed ? '#D2504A' : '#6B7C8E';
       var i, x, y;
-
-      var F_BODY = 'Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
-      var F_JUA = 'Jua, ' + F_BODY;
-      var F_TITLE = '"Black Han Sans", Jua, sans-serif';
-      var F_EMOJI = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
-      var F_JUA_EMOJI = 'Jua, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", ' + F_BODY;
 
       /* 배경 */
       ctx.fillStyle = '#FFF6E8';
@@ -1149,23 +2225,28 @@ ul{ margin:0; padding:0; list-style:none; }
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = '#C68A55';
-      ctx.font = '700 27px ' + F_BODY;
+      ctx.font = '700 27px ' + st.body;
       drawSpaced(ctx, 'DOG OWNER LICENSE', W / 2, 126, 7);
 
       ctx.fillStyle = '#46301F';
-      ctx.font = '92px ' + F_TITLE;
-      ctx.fillText('반려견 양육 면허증', W / 2, 236);
+      var titleSize = 92;
+      while(titleSize > 44){
+        ctx.font = st.titleWeight + titleSize + 'px ' + st.title;
+        if(ctx.measureText(L.certTitle).width <= W - 200){ break; }
+        titleSize -= 4;
+      }
+      ctx.fillText(L.certTitle, W / 2, 236);
 
       ctx.strokeStyle = '#E3BF92'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(300, 276); ctx.lineTo(508, 276); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(572, 276); ctx.lineTo(780, 276); ctx.stroke();
       ctx.fillStyle = '#D9A36A';
-      ctx.font = '28px ' + F_EMOJI;
+      ctx.font = '28px ' + st.juaEmoji;
       ctx.fillText('🐾', W / 2, 287);
 
       ctx.fillStyle = '#9A7B60';
-      ctx.font = '30px ' + F_JUA;
-      ctx.fillText('반려견 면허시험 · 실전 모의고사', W / 2, 322);
+      fitFont(ctx, L.canvSub, st.jua, st.juaWeight, 30, W - 180, 20);
+      ctx.fillText(L.canvSub, W / 2, 322);
 
       /* 강아지 배지 */
       var cx = W / 2, cy = 462, R = 126;
@@ -1179,45 +2260,62 @@ ul{ margin:0; padding:0; list-style:none; }
 
       /* 성명 */
       ctx.fillStyle = '#A98566';
-      ctx.font = '27px ' + F_JUA;
-      ctx.fillText('성 명', W / 2, 648);
+      fitFont(ctx, L.canvNameLabel, st.jua, st.juaWeight, 27, W - 400, 18);
+      ctx.fillText(L.canvNameLabel, W / 2, 648);
 
       var nm = state.name;
       var nameSize = nm.length > 9 ? 54 : (nm.length > 6 ? 66 : 78);
       ctx.fillStyle = '#3D2A1B';
-      ctx.font = nameSize + 'px ' + F_JUA;
+      nameSize = Math.min(nameSize, fitFont(ctx, nm, st.jua, st.juaWeight, nameSize, W - 180, 34));
       ctx.fillText(nm, W / 2, 712 + nameSize * 0.22);
 
       /* 문장 */
       ctx.fillStyle = '#6B5544';
-      ctx.font = '31px ' + F_BODY;
-      ctx.fillText('위 사람은 반려견 양육 면허시험 모의고사에서', W / 2, 806);
+      fitFont(ctx, L.canvLine1, st.body, '400 ', 31, W - 160, 21);
+      ctx.fillText(L.canvLine1, W / 2, 806);
 
-      var bigText = state.score + '점';
-      var smallText = passed ? '을 취득하여 합격하였으므로' : '을 취득하였으나 70점에 이르지 못해';
-      ctx.font = '54px ' + F_JUA;
+      var bigText = tpl(L.certScoreWord, { score: state.score });
+      var smallText = passed ? L.canvSmallPass : L.canvSmallFail;
+      var bigSize = 54, smallSize = 31;
+      var maxLineW = W - 180;
+      ctx.font = st.juaWeight + bigSize + 'px ' + st.jua;
       var w1 = ctx.measureText(bigText).width;
-      ctx.font = '31px ' + F_BODY;
+      ctx.font = '400 ' + smallSize + 'px ' + st.body;
       var w2 = ctx.measureText(smallText).width;
+      if(w1 + w2 > maxLineW){
+        var k = maxLineW / (w1 + w2);
+        bigSize = Math.max(34, Math.floor(bigSize * k));
+        smallSize = Math.max(20, Math.floor(smallSize * k));
+        ctx.font = st.juaWeight + bigSize + 'px ' + st.jua;
+        w1 = ctx.measureText(bigText).width;
+        ctx.font = '400 ' + smallSize + 'px ' + st.body;
+        w2 = ctx.measureText(smallText).width;
+      }
       var startX = W / 2 - (w1 + w2) / 2;
       ctx.textAlign = 'left';
       ctx.fillStyle = '#C9703E';
-      ctx.font = '54px ' + F_JUA;
+      ctx.font = st.juaWeight + bigSize + 'px ' + st.jua;
       ctx.fillText(bigText, startX, 874);
       ctx.fillStyle = '#6B5544';
-      ctx.font = '31px ' + F_BODY;
+      ctx.font = '400 ' + smallSize + 'px ' + st.body;
       ctx.fillText(smallText, startX + w1, 874);
       ctx.textAlign = 'center';
 
       ctx.fillStyle = '#6B5544';
-      ctx.font = '31px ' + F_BODY;
-      ctx.fillText(passed ? '이 증서를 드립니다.' : '아쉽지만 다음 도전을 응원합니다.', W / 2, 924);
+      var line3 = passed ? L.canvLine3Pass : L.canvLine3Fail;
+      fitFont(ctx, line3, st.body, '400 ', 31, W - 160, 21);
+      ctx.fillText(line3, W / 2, 924);
 
       /* 등급 알약 */
-      ctx.font = '38px ' + F_JUA_EMOJI;
       var gradeText = grade.emoji + ' ' + grade.label;
+      var gSize = 38;
+      while(gSize > 22){
+        ctx.font = st.juaWeight + gSize + 'px ' + st.juaEmoji;
+        if(ctx.measureText(gradeText).width + 76 <= W - 160){ break; }
+        gSize -= 2;
+      }
       var gtW = ctx.measureText(gradeText).width;
-      var pillW = Math.min(W - 200, gtW + 76);
+      var pillW = Math.min(W - 160, gtW + 76);
       var pillH = 68, pillY = 968;
       roundedRect(ctx, W / 2 - pillW / 2, pillY, pillW, pillH, 34);
       ctx.fillStyle = pill.bg; ctx.fill();
@@ -1229,19 +2327,24 @@ ul{ margin:0; padding:0; list-style:none; }
 
       /* 점수 요약 */
       ctx.fillStyle = '#8C725C';
-      ctx.font = '28px ' + F_JUA;
-      ctx.fillText('점수 ' + state.score + ' / 100점  ·  정답 ' + state.correct + ' / 10문항', W / 2, 1098);
+      var summary = tpl(L.canvSummaryTpl, { score: state.score, correct: state.correct });
+      fitFont(ctx, summary, st.jua, st.juaWeight, 28, W - 180, 18);
+      ctx.fillText(summary, W / 2, 1098);
 
       /* 날짜 · 번호 */
       ctx.textAlign = 'left';
       ctx.fillStyle = '#6B5544';
-      ctx.font = '31px ' + F_JUA;
-      ctx.fillText(state.dateText, 112, 1162);
+      var dateStr = formatDate(state.dateObj);
+      fitFont(ctx, dateStr, st.jua, st.juaWeight, 31, 700, 18);
+      ctx.fillText(dateStr, 112, 1162);
       ctx.fillStyle = '#A98C70';
-      ctx.font = '22px ' + F_BODY;
-      ctx.fillText('제 ' + state.certNo + ' 호', 112, 1200);
+      var noStr = tpl(L.certNoTpl, { no: state.certNo });
+      fitFont(ctx, noStr, st.body, '400 ', 22, 640, 15);
+      ctx.fillText(noStr, 112, 1200);
 
       /* 도장 */
+      var stampText = passed ? L.stampPass : L.stampFail;
+      var stSize = passed ? 64 : 46;
       ctx.save();
       ctx.translate(846, 1150);
       ctx.rotate(-12 * Math.PI / 180);
@@ -1251,47 +2354,68 @@ ul{ margin:0; padding:0; list-style:none; }
       ctx.beginPath(); ctx.arc(0, 0, 72, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = stampColor;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = (passed ? '64px ' : '46px ') + F_TITLE;
-      ctx.fillText(passed ? '합격' : '불합격', 0, 5);
+      while(stSize > 24){
+        ctx.font = st.titleWeight + stSize + 'px ' + st.title;
+        if(ctx.measureText(stampText).width <= 128){ break; }
+        stSize -= 2;
+      }
+      ctx.fillText(stampText, 0, 5);
       ctx.restore();
 
       /* 꼬리말 */
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = '#B79E84';
-      ctx.font = '22px ' + F_JUA;
-      ctx.fillText('개랑 같이 살 자격 돼? · 반려견 면허시험 모의고사', W / 2, 1252);
+      fitFont(ctx, L.canvFooter, st.jua, st.juaWeight, 22, W - 180, 15);
+      ctx.fillText(L.canvFooter, W / 2, 1252);
 
       return canvas;
     });
   }
 
   function safeFileName(name){
-    var s = (name || '예비 멍집사').replace(/[\\/:*?"<>|\s]+/g, '_');
-    return s.slice(0, 20) || '예비_멍집사';
+    var s = (name || T.defaultName).replace(/[\\/:*?"<>|\s]+/g, '_');
+    return s.slice(0, 20) || T.fileFallback;
   }
 
   $('btn-save').addEventListener('click', function(){
+    var langAtClick = currentLang;
+    var nameAtClick = state.name;
     generateCertificate().then(function(canvas){
-      track('share_click', { method: 'image', score: state.score });
+      track('share_click', { method: 'image', score: state.score, language: langAtClick });
       canvas.toBlob(function(blob){
-        if(!blob){ toast('이미지 저장에 실패했어요 😢'); return; }
+        if(!blob){ toast(T.toastSaveFail); return; }
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url;
-        a.download = '반려견양육면허증_' + safeFileName(state.name) + '.png';
+        a.download = I18N[langAtClick].filePrefix + safeFileName(nameAtClick) + '.png';
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
-        toast('면허증 이미지를 저장했어요! 🐾');
+        toast(T.toastSaved);
       }, 'image/png');
     }).catch(function(){
-      toast('이미지 저장에 실패했어요 😢');
+      toast(T.toastSaveFail);
     });
   });
 
+  /* =========================================================
+     언어 버튼 이벤트 · 초기화
+     ========================================================= */
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var code = btn.getAttribute('data-lang');
+      if(code === currentLang) return;
+      applyLang(code, { save: true });
+    });
+  });
+
+  applyLang(getSavedLang(), { save: false });
+
 })();
+
 </script>
 </body>
 </html>
+
