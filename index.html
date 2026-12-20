@@ -8,6 +8,7 @@
 <meta name="description" content="개랑 같이 살 자격 돼? 독일 니더작센주 반려견 면허시험과 서울시 반려인능력시험 기출을 바탕으로 만든 10문항 모의고사. 70점 이상 합격하면 반려견 양육 면허증 발급!">
 <title>반려견 면허시험 — 개랑 같이 살 자격 돼?</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B6%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="dog-clay.png">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HG5PGE2VM8"></script>
 <script>
@@ -87,7 +88,7 @@ ul{ margin:0; padding:0; list-style:none; }
   border:2px dashed #E9C79C;
   animation:dogFloat 3.4s ease-in-out infinite;
 }
-.dog-ring svg{ width:128px; height:128px; display:block; }
+.dog-ring img{ width:136px; height:136px; display:block; object-fit:contain; }
 @keyframes dogFloat{ 0%,100%{ transform:translate(-50%,-50%) translateY(0); } 50%{ transform:translate(-50%,-50%) translateY(-5px); } }
 .dog-bubble{
   position:absolute; left:-8px; top:8px; font-family:var(--ff); font-size:13.5px;
@@ -294,7 +295,7 @@ ul{ margin:0; padding:0; list-style:none; }
   background:radial-gradient(120% 120% at 30% 20%, #FFF3E0 0%, #FFE2BC 70%, #FFD6A3 100%);
   border:2px dashed #E6BE8C; box-shadow:inset 0 0 0 4px #FFFDF8, 0 4px 12px rgba(180,130,70,.16);
 }
-.cert-dog svg{ width:80px; height:80px; display:block; }
+.cert-dog img{ width:86px; height:86px; display:block; object-fit:contain; }
 .cert-name-label{ font-family:var(--ff); font-size:12px; color:var(--ink-3); }
 .cert-name{
   margin-top:1px; font-family:var(--ff); font-weight:400; font-size:25px; line-height:1.3;
@@ -364,6 +365,30 @@ ul{ margin:0; padding:0; list-style:none; }
 .result-actions{ margin-top:16px; }
 .result-actions .btn-primary{ margin-top:0; }
 
+/* ================= 추천 상품 (쿠팡 파트너스) ================= */
+.shop-card{
+  margin-top:18px; padding:15px 14px 12px; border-radius:20px;
+  background:var(--card); border:1.5px solid var(--line);
+  box-shadow:0 8px 24px rgba(160,110,60,.1); text-align:center;
+}
+.shop-title{ font-family:var(--ff); font-weight:400; font-size:17px; line-height:1.35; color:var(--ink); }
+.shop-sub{ margin-top:2px; font-size:12.5px; line-height:1.5; color:var(--ink-3); word-break:keep-all; }
+.shop-links{ display:grid; gap:9px; margin-top:11px; }
+.shop-btn{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  min-height:52px; padding:8px 12px; border-radius:15px;
+  font-family:var(--ff); font-size:16px; line-height:1.3; letter-spacing:-.01em;
+  color:var(--accent-deep); text-decoration:none; word-break:keep-all;
+  background:#FFFDF8; border:2px solid #F0B48E;
+  box-shadow:0 3px 0 rgba(201,106,63,.22);
+  transition:transform .08s ease, box-shadow .08s ease, background .15s ease;
+}
+.shop-btn:hover{ background:#FFF3E3; }
+.shop-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(201,106,63,.22); }
+.shop-btn:focus-visible{ outline:3px solid rgba(233,137,94,.5); outline-offset:3px; }
+.shop-btn .sb-arrow{ font-size:13px; opacity:.85; }
+.shop-notice{ margin:10px 2px 0; font-size:11px; line-height:1.5; color:var(--ink-3); word-break:keep-all; }
+
 .toast{
   position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom)); z-index:30;
   max-width:calc(100% - 36px); padding:10px 18px 9px; border-radius:999px;
@@ -393,7 +418,7 @@ ul{ margin:0; padding:0; list-style:none; }
       <span class="hero-pill">🐾 반려견 면허시험 · 실전 모의고사</span>
       <div class="hero-dog" aria-hidden="true">
         <span class="dog-bubble">멍!</span>
-        <div class="dog-ring" data-dog="start"></div>
+        <div class="dog-ring"><img src="dog-clay.png" alt="" width="400" height="400" fetchpriority="high"></div>
         <span class="dog-badge">70점 이상 합격</span>
       </div>
       <h1 class="hero-title">개랑 같이<br><span class="hl">살 자격 돼?</span></h1>
@@ -476,7 +501,7 @@ ul{ margin:0; padding:0; list-style:none; }
         <div class="cert-kicker">DOG OWNER LICENSE</div>
         <h2 class="cert-title">반려견 양육 면허증</h2>
         <div class="cert-sub">반려견 면허시험 · 실전 모의고사 · 70점 이상 합격</div>
-        <div class="cert-dog" data-dog="cert" aria-hidden="true"></div>
+        <div class="cert-dog" aria-hidden="true"><img src="dog-clay.png" alt="" width="400" height="400"></div>
         <div class="cert-name-label">성명</div>
         <div class="cert-name" id="cert-name">예비 멍집사</div>
         <p class="cert-sentence" id="cert-sentence">위 사람은 반려견 양육 면허시험 모의고사에서 <b id="cert-score-inline">90점</b>을 취득하여 합격하였으므로 이 증서를 드립니다.</p>
@@ -503,6 +528,20 @@ ul{ margin:0; padding:0; list-style:none; }
       <button type="button" id="btn-share" class="btn-soft">🔗 링크 복사 · 공유하기</button>
       <button type="button" id="btn-retry" class="btn-ghost">🔁 다시 시험 보기</button>
     </div>
+
+    <aside class="shop-card" aria-label="반려견 추천 상품">
+      <h2 class="shop-title">🐾 합격 기념, 우리 멍멍 선물 어떠세요?</h2>
+      <p class="shop-sub">반려견과 함께 살 준비에 도움 되는 아이템을 모아 봤어요.</p>
+      <div class="shop-links">
+        <a class="shop-btn" data-coupang="dog_snack" href="https://link.coupang.com/a/jDztrnFNZs" target="_blank" rel="noopener noreferrer">
+          <span>🦴 반려견 칭찬 간식 보러가기</span><span class="sb-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="shop-btn" data-coupang="dog_pad" href="https://link.coupang.com/a/jDzGRlRrUG" target="_blank" rel="noopener noreferrer">
+          <span>🧻 반려견 배변패드 보러가기</span><span class="sb-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="shop-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </aside>
 
     <p class="fineprint">재미로 보는 모의고사예요 😄 실제 자격증이 아닙니다.<br>이미지와 결과는 이 기기에서만 만들어져요.</p>
   </section>
@@ -662,39 +701,7 @@ ul{ margin:0; padding:0; list-style:none; }
     }
   ];
 
-  /* ---------- 귀여운 강아지 SVG ---------- */
-  var DOG_TPL = '<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-    '<defs><linearGradient id="dogFur__G__" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0" stop-color="#FFE4C0"/><stop offset="1" stop-color="#F4C690"/>' +
-    '</linearGradient></defs>' +
-    '<path d="M52 238 c4-40 32-62 68-62 s64 22 68 62 z" fill="#F4C690"/>' +
-    '<path d="M76 190 q44 19 88 0 l-3 16 q-41 16 -82 0 z" fill="#7FBF9A"/>' +
-    '<circle cx="120" cy="209" r="9" fill="#FFD35C" stroke="#E0A62E" stroke-width="3"/>' +
-    '<ellipse cx="54" cy="112" rx="25" ry="46" fill="#D9A06B" transform="rotate(18 54 112)"/>' +
-    '<ellipse cx="186" cy="112" rx="25" ry="46" fill="#D9A06B" transform="rotate(-18 186 112)"/>' +
-    '<ellipse cx="120" cy="110" rx="74" ry="68" fill="url(#dogFur__G__)"/>' +
-    '<ellipse cx="120" cy="76" rx="30" ry="21" fill="#FFF0DA" opacity=".75"/>' +
-    '<ellipse cx="120" cy="142" rx="42" ry="30" fill="#FFF3E1"/>' +
-    '<circle cx="90" cy="104" r="9.5" fill="#4A3528"/>' +
-    '<circle cx="150" cy="104" r="9.5" fill="#4A3528"/>' +
-    '<circle cx="93.5" cy="100.5" r="3" fill="#fff"/>' +
-    '<circle cx="153.5" cy="100.5" r="3" fill="#fff"/>' +
-    '<ellipse cx="73" cy="128" rx="11" ry="6.5" fill="#F7A890" opacity=".65"/>' +
-    '<ellipse cx="167" cy="128" rx="11" ry="6.5" fill="#F7A890" opacity=".65"/>' +
-    '<path d="M110 128 q10 -8 20 0 q-2 11 -10 14 q-8 -3 -10 -14z" fill="#4A3528"/>' +
-    '<path d="M120 142 q0 8 -8 10 M120 142 q0 8 8 10" stroke="#4A3528" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
-    '<path d="M114 152 q6 12 12 0 z" fill="#F58F8F"/>' +
-    '</svg>';
-
-  function dogMarkup(uid){
-    return DOG_TPL.replace(/__G__/g, uid);
-  }
-
   var $ = function(id){ return document.getElementById(id); };
-
-  document.querySelectorAll('[data-dog]').forEach(function(el){
-    el.innerHTML = dogMarkup(el.getAttribute('data-dog'));
-  });
 
   var screens = {
     start: $('screen-start'),
@@ -1025,15 +1032,23 @@ ul{ margin:0; padding:0; list-style:none; }
     }
   });
 
+  /* ---------- 추천 상품 (쿠팡 파트너스) ---------- */
+  document.querySelectorAll('[data-coupang]').forEach(function(a){
+    a.addEventListener('click', function(){
+      track('coupang_click', { item: a.getAttribute('data-coupang') });
+    });
+  });
+
   /* ---------- 면허증 이미지 (Canvas PNG) ---------- */
   var dogImgPromise = null;
   function getDogImage(){
     if(!dogImgPromise){
       dogImgPromise = new Promise(function(resolve, reject){
         var img = new Image();
+        img.decoding = 'async';
         img.onload = function(){ resolve(img); };
         img.onerror = function(err){ reject(err); };
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(dogMarkup('canvas'));
+        img.src = 'dog-clay.png';
       });
     }
     return dogImgPromise;
@@ -1160,7 +1175,7 @@ ul{ margin:0; padding:0; list-style:none; }
       ctx.beginPath(); ctx.arc(cx, cy, R - 9, 0, Math.PI * 2);
       ctx.setLineDash([8, 8]); ctx.lineWidth = 3; ctx.strokeStyle = '#E6BE8C'; ctx.stroke();
       ctx.restore();
-      ctx.drawImage(dog, cx - 122, cy - 128, 244, 244);
+      ctx.drawImage(dog, cx - 126, cy - 126, 252, 252);
 
       /* 성명 */
       ctx.fillStyle = '#A98566';
